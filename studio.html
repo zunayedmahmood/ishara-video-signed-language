@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ishara — Sign Interpreter</title>
+  <title>Ishara — Custom Video</title>
   <link rel="stylesheet" href="styles.css" />
   <style>
     body {
@@ -92,10 +93,22 @@
       animation: spin 0.75s linear infinite;
     }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Editor Workspace */
@@ -113,7 +126,10 @@
     }
 
     @media (max-width: 1020px) {
-      .editor.visible { flex-direction: column; align-items: stretch; }
+      .editor.visible {
+        flex-direction: column;
+        align-items: stretch;
+      }
     }
 
     .player-wrap {
@@ -129,7 +145,11 @@
     }
 
     @media (max-width: 1020px) {
-      .player-wrap { flex: none; max-width: 100%; width: 100%; }
+      .player-wrap {
+        flex: none;
+        max-width: 100%;
+        width: 100%;
+      }
     }
 
     .player-wrap video#srcVideo {
@@ -161,10 +181,25 @@
       display: block;
     }
 
-    .pos-tl { top: 14px; left: 14px; }
-    .pos-tr { top: 14px; right: 14px; }
-    .pos-bl { bottom: 52px; left: 14px; }
-    .pos-br { bottom: 52px; right: 14px; }
+    .pos-tl {
+      top: 14px;
+      left: 14px;
+    }
+
+    .pos-tr {
+      top: 14px;
+      right: 14px;
+    }
+
+    .pos-bl {
+      bottom: 52px;
+      left: 14px;
+    }
+
+    .pos-br {
+      bottom: 52px;
+      right: 14px;
+    }
 
     /* Right Editing Sidebar */
     .sidebar {
@@ -180,7 +215,11 @@
     }
 
     @media (max-width: 1020px) {
-      .sidebar { flex: none; max-width: 100%; width: 100%; }
+      .sidebar {
+        flex: none;
+        max-width: 100%;
+        width: 100%;
+      }
     }
 
     .side-group h3 {
@@ -214,7 +253,10 @@
       transition: all 0.12s ease;
     }
 
-    .pos-btn:hover { background: var(--ivory-hover); }
+    .pos-btn:hover {
+      background: var(--ivory-hover);
+    }
+
     .pos-btn.active {
       background: var(--coal);
       color: var(--ivory);
@@ -335,6 +377,7 @@
     }
   </style>
 </head>
+
 <body>
   <nav>
     <div class="nav-inner">
@@ -348,7 +391,7 @@
         <a href="index.html#pricing">Pricing</a>
         <a href="youtube.html">YT Live</a>
         <a href="zoom.html">Zoom Demo</a>
-        <a href="studio.html" class="active">Sign Interpreter</a>
+        <a href="studio.html" class="active">Custom Video</a>
       </div>
     </div>
   </nav>
@@ -357,8 +400,9 @@
     <!-- 1. Initial Dropzone -->
     <section id="uploadCard" class="upload-card">
       <div class="eyebrow">Ishara Studio</div>
-      <h1>Sign Interpreter</h1>
-      <p>Upload a lecture, broadcast, or safety video to place a synchronized ASL interpreter directly onto your footage.</p>
+      <h1>Custom Video</h1>
+      <p>Upload a lecture, broadcast, or safety video to place a synchronized ASL interpreter directly onto your
+        footage.</p>
       <div class="upload-actions">
         <button id="openUploadBtn" class="btn btn-primary">Upload Video</button>
         <button id="dropboxBtn" class="btn">Import from Dropbox</button>
@@ -447,7 +491,8 @@
       </div>
       <div class="modal-foot">
         <button id="closeDownloadBtn" class="btn">Close</button>
-        <a id="saveFileLink" class="btn btn-red" style="display:none;" download="ishara-tedtalk-with-asl.webm">Save to Device</a>
+        <a id="saveFileLink" class="btn btn-red" style="display:none;" download="ishara-tedtalk-with-asl.webm">Save to
+          Device</a>
       </div>
     </div>
   </div>
@@ -701,4 +746,5 @@
     });
   </script>
 </body>
+
 </html>
