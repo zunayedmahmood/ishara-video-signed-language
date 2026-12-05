@@ -82,9 +82,30 @@
         <div class="card">
           <div class="stat-num">1,650<span>h</span></div>
           <h3>Continuous ASL Corpora</h3>
-          <p>Scoping our MVP to English → ASL leverages YouTube-ASL, WLASL, ASL STEM Wiki, OpenASL, and How2Sign.</p>
+          <p>Our English → ASL MVP leverages YouTube-ASL, WLASL, ASL STEM Wiki, OpenASL, and How2Sign.</p>
         </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card old">
+          <div class="card-kicker" style="color:var(--grey);">Traditional Cascaded Pipeline</div>
+          <h3 style="color:var(--coal);">ASR → Text Translation → Sign</h3>
+          <ul class="compare-list">
+            <li>× 1,500–3,500ms+ stacked latency (WhisperLive ~780ms @ 7.7% WER)</li>
+            <li>× Mangles STEM vocabulary (mitochondria, eigenvalue, quantum)</li>
+            <li>× Strips vocal stress, questions, and negation prosody</li>
+          </ul>
         </div>
+        <div class="compare-card ours">
+          <div class="card-kicker" style="color:#F87171;">Ishara Native Multimodal Pipeline</div>
+          <h3>Audio Waveform → Gemini 3.8 Live → ASL Rig</h3>
+          <ul class="compare-list">
+            <li>✓ Sub-500ms p95 live (~0ms perceived with YouTube lookahead)</li>
+            <li>✓ Preserves speaker prosody as Non-Manual Markers (brows, head tilt)</li>
+            <li>✓ Zero-DB-hit playback via Tier-1 RAM/IndexedDB motion cache</li>
+          </ul>
+        </div>
+      </div>
       </div>
     </section>
 
@@ -94,22 +115,25 @@
       <div class="section-label">Who We Serve</div>
       <h2 class="section-title">Built for learners, creators, and public institutions</h2>
       <p class="section-sub">
-        Ishara pairs a free live interpretation experience for learners with a subscription studio for organizations.
+        Free live interpretation for students everywhere, paired with a subscription studio for creators and public infrastructure.
       </p>
       <div class="grid-3">
         <div class="card">
+          <div class="card-kicker">B2C • Open Education</div>
           <h3>Deaf & HoH Students</h3>
           <p>Paste any YouTube STEM playlist—Vsauce, Veritasium, Mark Rober, or university lectures—and learn with a
             synchronized ASL avatar.</p>
         </div>
         <div class="card">
-          <h3>EdTech & Creators</h3>
-          <p>Embed an ASL interpreter in the corner or side-by-side of course videos using Ishara Studio's one-click MP4
-            export.</p>
+          <div class="card-kicker">Creators & LMS</div>
+          <h3>EdTech Platforms</h3>
+          <p>Place an ASL interpreter in any corner or side-by-side of course videos using Custom Video's one-click
+            composited export.</p>
         </div>
         <div class="card">
+          <div class="card-kicker">B2B & Public Sector</div>
           <h3>Transit, Gov & Meetings</h3>
-          <p>Real-time interpretation for Zoom meetings and pre-generated ASL announcements for railways, airports, and
+          <p>Live ASL interpretation for Zoom calls and pre-generated announcements for railways, airports, PSAs, and
             workplace safety.</p>
         </div>
       </div>
@@ -159,6 +183,18 @@
           <p>Subscription video jobs run asynchronously on BullMQ + headless WebGL + FFmpeg workers to output
             standalone, Corner PiP, or Side-by-Side MP4s.</p>
         </div>
+      </div>
+
+      <div class="latency-bar">
+        <strong style="margin-right:4px;">Live Latency Budget:</strong>
+        <span class="lat-pill">PCM Uplink ~35ms</span>
+        <span>→</span>
+        <span class="lat-pill">Gemini 3.8 Live ~280ms</span>
+        <span>→</span>
+        <span class="lat-pill">Tier-1 RAM Cache &lt;0.05ms</span>
+        <span>→</span>
+        <span class="lat-pill">60fps Rig 16ms</span>
+        <span class="lat-pill total">Total ~330ms p95 (&lt;500ms)</span>
       </div>
     </section>
 
