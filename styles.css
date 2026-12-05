@@ -612,3 +612,453 @@ footer {
     opacity: 0;
   }
 }
+
+/* =========================================================
+   Rylo-Inspired Editorial Homepage Sections (Ivory / Coal / Red)
+   ========================================================= */
+
+.editorial-split {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.editorial-split h2 {
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--coal);
+}
+
+.editorial-split h2 .accent {
+  color: var(--red);
+}
+
+.editorial-prose p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--grey);
+  margin-bottom: 18px;
+}
+
+.editorial-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.editorial-stat-val {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--coal);
+  line-height: 1.1;
+}
+
+.editorial-stat-val span {
+  color: var(--red);
+}
+
+.editorial-stat-lbl {
+  font-size: 12px;
+  color: var(--grey);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* Rounded Soft Container (Rylo "Setting a new standard" block) */
+.standard-box {
+  background: var(--ivory-card);
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  padding: 64px 48px;
+}
+
+.standard-head {
+  max-width: 680px;
+  margin-bottom: 40px;
+}
+
+.standard-head h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  margin-bottom: 12px;
+}
+
+.standard-head p {
+  font-size: 16px;
+  color: var(--grey);
+}
+
+.usecase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.usecase-card {
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 26px 28px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.usecase-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(28, 25, 23, 0.06);
+}
+
+.usecase-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--red-soft);
+  color: var(--red);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.usecase-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--coal);
+}
+
+.usecase-card p {
+  font-size: 14px;
+  color: var(--grey);
+  line-height: 1.55;
+}
+
+/* Product Showcase Alternating Rows */
+.showcase-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 56px;
+}
+
+.showcase-header h2 {
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin-bottom: 12px;
+}
+
+.showcase-header p {
+  font-size: 16px;
+  color: var(--grey);
+}
+
+.showcase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.showcase-row {
+  background: var(--ivory-card);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.showcase-row.reverse {
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+.showcase-row.reverse .showcase-copy {
+  order: 2;
+}
+
+.showcase-row.reverse .showcase-media {
+  order: 1;
+}
+
+.showcase-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--red);
+  background: var(--red-soft);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.showcase-copy h3 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  margin-bottom: 12px;
+  color: var(--coal);
+}
+
+.showcase-copy p {
+  font-size: 15px;
+  color: var(--grey);
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.showcase-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.showcase-bullets li {
+  font-size: 14px;
+  color: var(--coal);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.showcase-bullets li::before {
+  content: "✓";
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.showcase-media {
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(28, 25, 23, 0.09);
+  transition: transform 0.22s ease;
+}
+
+.showcase-row:hover .showcase-media {
+  transform: translateY(-3px);
+}
+
+.showcase-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Pricing Highlight */
+.pricing-card.featured {
+  border-color: var(--coal);
+  background: var(--ivory);
+  box-shadow: 0 18px 40px rgba(28, 25, 23, 0.08);
+  position: relative;
+}
+
+.pricing-badge {
+  position: absolute;
+  top: -12px;
+  right: 24px;
+  background: var(--red);
+  color: var(--ivory);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.live-free-banner {
+  margin-bottom: 24px;
+  background: var(--ivory-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Dark Coal FAQ Section + Editorial Footer */
+.faq-band {
+  background: var(--coal);
+  color: var(--ivory);
+  border-radius: 36px 36px 0 0;
+  padding: 80px 0 56px;
+  margin-top: 40px;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.faq-intro .section-label {
+  color: #FCA5A5;
+}
+
+.faq-intro h2 {
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.faq-intro p {
+  color: #A8A29E;
+  font-size: 15px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: rgba(250, 248, 245, 0.05);
+  border: 1px solid rgba(250, 248, 245, 0.12);
+  border-radius: 14px;
+  padding: 18px 22px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 20px;
+  font-weight: 400;
+  color: #FCA5A5;
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #D6D3D1;
+}
+
+.footer-editorial {
+  background: var(--coal);
+  color: var(--ivory);
+  border-top: 1px solid rgba(250, 248, 245, 0.1);
+  padding: 48px 24px 36px;
+}
+
+.footer-top {
+  max-width: 1120px;
+  margin: 0 auto 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-wordmark {
+  font-size: clamp(48px, 8vw, 88px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.footer-wordmark span {
+  color: var(--red);
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #D6D3D1;
+}
+
+.footer-links a:hover {
+  color: var(--ivory);
+}
+
+.footer-bottom {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(250, 248, 245, 0.1);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #A8A29E;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .editorial-split,
+  .usecase-grid,
+  .showcase-row,
+  .showcase-row.reverse,
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase-row.reverse .showcase-copy,
+  .showcase-row.reverse .showcase-media {
+    order: unset;
+  }
+
+  .standard-box {
+    padding: 36px 24px;
+    border-radius: 24px;
+  }
+
+  .showcase-row {
+    padding: 24px;
+  }
+}
