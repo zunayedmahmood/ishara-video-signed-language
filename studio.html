@@ -828,6 +828,8 @@
         editor.classList.add("visible");
         srcVideo.currentTime = 0;
         aslVideo.currentTime = 0;
+        srcVideo.play().catch(() => {});
+        aslVideo.play().catch(() => {});
       }, 1550);
     });
 
