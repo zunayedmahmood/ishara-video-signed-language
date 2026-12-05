@@ -7,25 +7,25 @@
   <link rel="stylesheet" href="styles.css" />
   <style>
     .zoom-shell {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 28px 24px 48px;
+      width: 100%;
+      padding: 24px 28px 48px;
     }
 
     .zoom-layout {
-      display: grid;
-      grid-template-columns: 1.85fr 0.85fr;
-      gap: 20px;
-      align-items: stretch;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      justify-content: center;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1020px) {
       .zoom-layout {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: stretch;
       }
     }
 
-    /* Left: Large Zoom Rectangle */
+    /* Left: Large Zoom Rectangle (60vw, like YT video) */
     .zoom-stage {
       position: relative;
       background: #FFFFFF;
@@ -33,7 +33,16 @@
       border-radius: 14px;
       overflow: hidden;
       aspect-ratio: 16 / 9;
-      width: 100%;
+      flex: 0 0 60vw;
+      max-width: 60vw;
+    }
+
+    @media (max-width: 1020px) {
+      .zoom-stage {
+        flex: none;
+        max-width: 100%;
+        width: 100%;
+      }
     }
 
     .zoom-stage video {
@@ -95,8 +104,17 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      flex: 0 0 400px;
+      max-width: 400px;
+      align-self: center;
+    }
+
+    @media (max-width: 1020px) {
+      .asl-panel {
+        flex: none;
+        max-width: 100%;
+        width: 100%;
+      }
     }
 
     .asl-panel-head {
@@ -204,10 +222,6 @@
 
       <!-- Right: Live ASL Interpreter -->
       <aside class="asl-panel">
-        <div class="asl-panel-head">
-          <span>Ishara ASL Interpreter</span>
-          <span id="aslStatus" class="asl-status"><span class="dot"></span>Waiting</span>
-        </div>
         <div class="asl-panel-body">
           <video
             id="aslVideo"
@@ -227,7 +241,6 @@
     const joinBtn = document.getElementById("joinBtn");
     const zoomVideo = document.getElementById("zoomVideo");
     const aslVideo = document.getElementById("aslVideo");
-    const aslStatus = document.getElementById("aslStatus");
     const glossOverlay = document.getElementById("glossOverlay");
 
     const ZOOM_SEGMENTS = [
@@ -270,8 +283,6 @@
 
     joinBtn.addEventListener("click", () => {
       joinOverlay.classList.add("hidden");
-      aslStatus.classList.add("live");
-      aslStatus.innerHTML = '<span class="dot"></span>Interpreting';
 
       zoomVideo.currentTime = 0;
       aslVideo.currentTime = 0;
@@ -287,8 +298,6 @@
     });
 
     zoomVideo.addEventListener("ended", () => {
-      aslStatus.classList.remove("live");
-      aslStatus.innerHTML = '<span class="dot"></span>Ended';
       glossOverlay.classList.remove("visible");
     });
   </script>
