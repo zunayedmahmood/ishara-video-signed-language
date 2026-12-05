@@ -147,6 +147,8 @@ nav {
 
 /* Hero & Sections */
 .hero {
+  width: 100%;
+  background: var(--ivory-card);
   padding: 56px 0 0;
   overflow: hidden;
 }
@@ -205,12 +207,13 @@ nav {
 }
 
 .sheet-top {
+  width: 100%;
   position: relative;
   z-index: 2;
   background: var(--ivory);
   border-top: 1px solid var(--border);
-  border-radius: 28px 28px 0 0;
-  box-shadow: 0 -10px 30px rgba(28, 25, 23, 0.04);
+  border-radius: 32px 32px 0 0;
+  box-shadow: 0 -10px 30px rgba(28, 25, 23, 0.05);
 }
 
 .hero-asl-word.visible {

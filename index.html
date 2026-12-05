@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ishara — Real-Time AI Sign Language Interpretation</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <nav>
     <div class="nav-inner">
@@ -32,14 +34,17 @@
           <div class="eyebrow">SDG Target 4.5 • Inclusive Education & Accessibility</div>
           <h1>Making every lecture, video, and meeting accessible in sign language.</h1>
           <p>
-            Millions of Deaf and Hard-of-Hearing learners are locked out of open STEM education—auto-captions fail on technical terms, and human interpreters are scarce. Ishara translates live speech directly into expressive American Sign Language (ASL) through a real-time avatar.
+            Millions of Deaf and Hard-of-Hearing learners are locked out of open STEM education—auto-captions fail on
+            technical terms, and human interpreters are scarce. Ishara translates live speech directly into expressive
+            American Sign Language (ASL) through a real-time avatar.
           </p>
           <div class="hero-actions">
             <a href="youtube.html" class="btn btn-primary">Try YT Live Transcription</a>
             <a href="zoom.html" class="btn btn-red">Launch Zoom Meeting Demo</a>
           </div>
           <div class="hero-actions" style="margin-top: 10px;">
-            <a href="studio.html" class="btn" style="background:#44403C; color:#FAF8F5; border-color:#44403C;">Try Custom Video</a>
+            <a href="studio.html" class="btn" style="background:#44403C; color:#FAF8F5; border-color:#44403C;">Try
+              Custom Video</a>
             <a href="#systems" class="btn">Read Systems Design</a>
           </div>
         </div>
@@ -56,13 +61,15 @@
       <div class="section-label">The Gap</div>
       <h2 class="section-title">Why Ishara exists</h2>
       <p class="section-sub">
-        In low-support contexts like Bangladesh, educational parity is blocked by a severe shortage of trained interpreters and brittle automatic captions.
+        In low-support contexts like Bangladesh, educational parity is blocked by a severe shortage of trained
+        interpreters and brittle automatic captions.
       </p>
       <div class="grid-3">
         <div class="card">
           <div class="stat-num">2M<span>+</span></div>
           <h3>Sign-Language Users</h3>
-          <p>Estimated sign-language users in Bangladesh alone, relying on roughly 12 active professional interpreters.</p>
+          <p>Estimated sign-language users in Bangladesh alone, relying on roughly 12 active professional interpreters.
+          </p>
         </div>
         <div class="card">
           <div class="stat-num">60<span>%</span></div>
@@ -74,10 +81,12 @@
           <h3>Continuous ASL Corpora</h3>
           <p>Scoping our MVP to English → ASL leverages YouTube-ASL, WLASL, ASL STEM Wiki, OpenASL, and How2Sign.</p>
         </div>
+        </div>
       </div>
     </section>
 
-    <!-- Target Audience -->
+    <div class="container">
+      <!-- Target Audience -->
     <section class="section">
       <div class="section-label">Who We Serve</div>
       <h2 class="section-title">Built for learners, creators, and public institutions</h2>
@@ -87,15 +96,18 @@
       <div class="grid-3">
         <div class="card">
           <h3>Deaf & HoH Students</h3>
-          <p>Paste any YouTube STEM playlist—Vsauce, Veritasium, Mark Rober, or university lectures—and learn with a synchronized ASL avatar.</p>
+          <p>Paste any YouTube STEM playlist—Vsauce, Veritasium, Mark Rober, or university lectures—and learn with a
+            synchronized ASL avatar.</p>
         </div>
         <div class="card">
           <h3>EdTech & Creators</h3>
-          <p>Embed an ASL interpreter in the corner or side-by-side of course videos using Ishara Studio's one-click MP4 export.</p>
+          <p>Embed an ASL interpreter in the corner or side-by-side of course videos using Ishara Studio's one-click MP4
+            export.</p>
         </div>
         <div class="card">
           <h3>Transit, Gov & Meetings</h3>
-          <p>Real-time interpretation for Zoom meetings and pre-generated ASL announcements for railways, airports, and workplace safety.</p>
+          <p>Real-time interpretation for Zoom meetings and pre-generated ASL announcements for railways, airports, and
+            workplace safety.</p>
         </div>
       </div>
     </section>
@@ -105,7 +117,8 @@
       <div class="section-label">Engineering</div>
       <h2 class="section-title">Systems design & scalability</h2>
       <p class="section-sub">
-        Instead of chaining slow ASR → Text → MT (which loses speaker prosody and mangles STEM vocabulary), Ishara streams raw audio directly to Gemini 3.8 Live for structured ASL Gloss + Non-Manual Marker generation.
+        Instead of chaining slow ASR → Text → MT (which loses speaker prosody and mangles STEM vocabulary), Ishara
+        streams raw audio directly to Gemini 3.8 Live for structured ASL Gloss + Non-Manual Marker generation.
       </p>
 
       <div class="arch-flow">
@@ -122,7 +135,8 @@
         <div class="arch-step">
           <div class="step-num">03 / CACHE</div>
           <h4>Zero-DB Motion Pack</h4>
-          <p>Core 2,500+ quantized skeletal clips cached in browser RAM/IndexedDB (&lt;0.05ms lookup) + Redis long-tail.</p>
+          <p>Core 2,500+ quantized skeletal clips cached in browser RAM/IndexedDB (&lt;0.05ms lookup) + Redis long-tail.
+          </p>
         </div>
         <div class="arch-step">
           <div class="step-num">04 / RENDER</div>
@@ -134,11 +148,13 @@
       <div class="grid-2">
         <div class="card">
           <h3>Horizontal WebSocket Gateway</h3>
-          <p>Stateless Node.js/TypeScript gateway pods terminate client WSS connections and hold warm upstream Gemini Live sessions, scaling cleanly behind a load balancer.</p>
+          <p>Stateless Node.js/TypeScript gateway pods terminate client WSS connections and hold warm upstream Gemini
+            Live sessions, scaling cleanly behind a load balancer.</p>
         </div>
         <div class="card">
           <h3>Ishara Studio Export Workers</h3>
-          <p>Subscription video jobs run asynchronously on BullMQ + headless WebGL + FFmpeg workers to output standalone, Corner PiP, or Side-by-Side MP4s.</p>
+          <p>Subscription video jobs run asynchronously on BullMQ + headless WebGL + FFmpeg workers to output
+            standalone, Corner PiP, or Side-by-Side MP4s.</p>
         </div>
       </div>
     </section>
@@ -148,7 +164,8 @@
       <div class="section-label">Pricing</div>
       <h2 class="section-title">Simple subscription, zero credit friction</h2>
       <p class="section-sub">
-        Free for individual learners watching open educational content. Flat subscription for creators, schools, and B2B teams.
+        Free for individual learners watching open educational content. Flat subscription for creators, schools, and B2B
+        teams.
       </p>
       <div class="grid-3">
         <div class="pricing-card">
@@ -203,16 +220,19 @@
       <div class="grid-2">
         <div class="card">
           <h3>YouTube Live Transcription</h3>
-          <p style="margin-bottom:18px;">Paste a YouTube lecture link, watch the Veritasium 0.75× clip load with channel branding, and scrub/rewind with synchronized ASL.</p>
+          <p style="margin-bottom:18px;">Paste a YouTube lecture link, watch the Veritasium 0.75× clip load with channel
+            branding, and scrub/rewind with synchronized ASL.</p>
           <a href="youtube.html" class="btn btn-primary">Open YT Live Page →</a>
         </div>
         <div class="card">
           <h3>Zoom Meeting Demo</h3>
-          <p style="margin-bottom:18px;">Click "Join meeting" to enter a clean, control-free Zoom call with a dedicated live ASL interpreter panel on the right.</p>
+          <p style="margin-bottom:18px;">Click "Join meeting" to enter a clean, control-free Zoom call with a dedicated
+            live ASL interpreter panel on the right.</p>
           <a href="zoom.html" class="btn btn-red">Open Zoom Demo →</a>
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer>
@@ -231,9 +251,9 @@
       const SIGN_DUR = 1.05; // seconds per sign
 
       const FINGER_SPECS = [
-        { idx: [0, 1, 2, 3, 4],     widths: [6.5, 5.5, 4.5, 3.8] },
-        { idx: [0, 5, 6, 7, 8],     widths: [5.8, 5.0, 4.2, 3.4] },
-        { idx: [0, 9, 10, 11, 12],  widths: [5.8, 5.0, 4.2, 3.4] },
+        { idx: [0, 1, 2, 3, 4], widths: [6.5, 5.5, 4.5, 3.8] },
+        { idx: [0, 5, 6, 7, 8], widths: [5.8, 5.0, 4.2, 3.4] },
+        { idx: [0, 9, 10, 11, 12], widths: [5.8, 5.0, 4.2, 3.4] },
         { idx: [0, 13, 14, 15, 16], widths: [5.4, 4.6, 3.9, 3.2] },
         { idx: [0, 17, 18, 19, 20], widths: [4.8, 4.2, 3.5, 2.9] },
       ];
@@ -418,4 +438,5 @@
     })();
   </script>
 </body>
+
 </html>
