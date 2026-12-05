@@ -46,7 +46,7 @@
           </div>
 
           <div class="hero-asl">
-            <canvas id="heroAslCanvas" width="600" height="600"></canvas>
+            <canvas id="heroAslCanvas" width="600" height="780"></canvas>
             <div id="heroAslWord" class="hero-asl-word">MAKING</div>
           </div>
         </div>
@@ -398,7 +398,7 @@
 
       function drawAvatar(frame, nowSec) {
         const w = 600, h = 600;
-        ctx.clearRect(0, 0, w, h);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         const { pose, r_hand, l_hand } = frame;
         const pt = (p) => [p[0] * w, p[1] * h];
         const hx = pose.head[0] * w, hy = pose.head[1] * h;

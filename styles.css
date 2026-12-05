@@ -150,7 +150,7 @@ nav {
   width: 100%;
   background: var(--ivory-card);
   padding: 56px 0 32px;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .hero-grid {
@@ -176,24 +176,26 @@ nav {
 
 .hero-asl {
   position: relative;
+  z-index: 5;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  margin-bottom: -36px;
+  margin-bottom: -186px;
+  pointer-events: none;
 }
 
 .hero-asl canvas {
   width: 100%;
   max-width: 500px;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 600 / 780;
   display: block;
   background: transparent;
 }
 
 .hero-asl-word {
   position: absolute;
-  bottom: 52px;
+  bottom: 202px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
   font-weight: 600;
@@ -1424,7 +1426,7 @@ footer {
   font-size: 22px;
 }
 
-.readme-section > p {
+.readme-section>p {
   font-size: 17px;
   color: var(--grey);
   margin-bottom: 22px;
@@ -1624,9 +1626,17 @@ footer {
   margin-bottom: 20px;
 }
 
-.readme-code .c-muted { color: #A8A29E; }
-.readme-code .c-key { color: #FCA5A5; }
-.readme-code .c-str { color: #FDE68A; }
+.readme-code .c-muted {
+  color: #A8A29E;
+}
+
+.readme-code .c-key {
+  color: #FCA5A5;
+}
+
+.readme-code .c-str {
+  color: #FDE68A;
+}
 
 .readme-table-wrap {
   overflow-x: auto;
@@ -1663,19 +1673,23 @@ footer {
   .readme-shell {
     grid-template-columns: 1fr;
   }
+
   .readme-toc {
     position: static;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
   }
+
   .readme-toc-title {
     width: 100%;
     margin-bottom: 4px;
   }
+
   .readme-doc {
     padding: 24px 20px;
   }
+
   .tracking-stage {
     grid-template-columns: 1fr;
   }
