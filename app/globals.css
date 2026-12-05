@@ -1937,9 +1937,9 @@ footer {
   }
 }
 
-.nav-links a[href="youtube.html"],
-.nav-links a[href="zoom.html"],
-.nav-links a[href="studio.html"] {
+.nav-links a[href="/youtube"],
+.nav-links a[href="/zoom"],
+.nav-links a[href="/studio"] {
   display: inline-flex;
   align-items: center;
   padding: 6px 13px;
@@ -1952,26 +1952,26 @@ footer {
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.nav-links a[href="zoom.html"] {
+.nav-links a[href="/zoom"] {
   animation-delay: 0.25s;
 }
 
-.nav-links a[href="studio.html"] {
+.nav-links a[href="/studio"] {
   animation-delay: 0.5s;
 }
 
-.nav-links a[href="youtube.html"]:hover,
-.nav-links a[href="zoom.html"]:hover,
-.nav-links a[href="studio.html"]:hover {
+.nav-links a[href="/youtube"]:hover,
+.nav-links a[href="/zoom"]:hover,
+.nav-links a[href="/studio"]:hover {
   background: var(--red);
   border-color: var(--red);
   color: #FAF8F5;
   animation-play-state: paused;
 }
 
-.nav-links a[href="youtube.html"].active,
-.nav-links a[href="zoom.html"].active,
-.nav-links a[href="studio.html"].active {
+.nav-links a[href="/youtube"].active,
+.nav-links a[href="/zoom"].active,
+.nav-links a[href="/studio"].active {
   background: var(--red);
   border-color: var(--red);
   color: #FAF8F5;
