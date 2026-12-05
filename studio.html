@@ -142,7 +142,7 @@
     /* Overlaid ASL Avatar */
     .asl-overlay {
       position: absolute;
-      height: 25%;
+      height: 40%;
       aspect-ratio: 1 / 1;
       border-radius: 10px;
       overflow: hidden;
@@ -377,7 +377,7 @@
     <section id="editor" class="editor">
       <div class="player-wrap">
         <video id="srcVideo" src="assets/tedtalk-1min.mp4" controls playsinline preload="auto"></video>
-        <div id="aslOverlay" class="asl-overlay pos-br">
+        <div id="aslOverlay" class="asl-overlay pos-tl">
           <video id="aslVideo" src="assets/ishara-tedtalk-asl.mp4" muted playsinline preload="auto"></video>
         </div>
       </div>
@@ -386,10 +386,10 @@
         <div class="side-group">
           <h3>ASL Position</h3>
           <div class="pos-grid">
-            <button class="pos-btn" data-pos="pos-tl">↖ Top Left</button>
+            <button class="pos-btn active" data-pos="pos-tl">↖ Top Left</button>
             <button class="pos-btn" data-pos="pos-tr">↗ Top Right</button>
             <button class="pos-btn" data-pos="pos-bl">↙ Bottom Left</button>
-            <button class="pos-btn active" data-pos="pos-br">↘ Bottom Right</button>
+            <button class="pos-btn" data-pos="pos-br">↘ Bottom Right</button>
           </div>
         </div>
 
@@ -397,7 +397,7 @@
           <h3>ASL Avatar Size</h3>
           <div class="size-row">
             <button id="shrinkBtn" class="btn" style="flex:1;">− Smaller</button>
-            <span id="sizeVal" class="size-val">25%</span>
+            <span id="sizeVal" class="size-val">40%</span>
             <button id="enlargeBtn" class="btn" style="flex:1;">+ Larger</button>
           </div>
         </div>
@@ -485,8 +485,8 @@
     const closeDownloadBtn = document.getElementById("closeDownloadBtn");
     const closeDownloadX = document.getElementById("closeDownloadX");
 
-    let currentPos = "pos-br";
-    let aslHeightPct = 25;
+    let currentPos = "pos-tl";
+    let aslHeightPct = 40;
     let exportRecorder = null;
     let exportCancelled = false;
     let blobUrl = null;
@@ -684,12 +684,12 @@
       aslVideo.currentTime = 0;
 
       // Reset position & size defaults
-      aslHeightPct = 25;
+      aslHeightPct = 40;
       updateSize();
-      posBtns.forEach(b => b.classList.toggle("active", b.dataset.pos === "pos-br"));
+      posBtns.forEach(b => b.classList.toggle("active", b.dataset.pos === "pos-tl"));
       aslOverlay.classList.remove("pos-tl", "pos-tr", "pos-bl", "pos-br");
-      currentPos = "pos-br";
-      aslOverlay.classList.add("pos-br");
+      currentPos = "pos-tl";
+      aslOverlay.classList.add("pos-tl");
 
       uploadCard.style.display = "block";
     }
