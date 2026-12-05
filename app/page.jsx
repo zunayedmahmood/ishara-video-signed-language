@@ -76,6 +76,55 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Why Not Transcription? */}
+      <section id="why-not-transcription" className="section" style={{ paddingTop: "12px", paddingBottom: "40px" }}>
+        <div className="container">
+          <div className="not-trans-card">
+            <div className="not-trans-head">
+              <div>
+                <div className="section-label">Why Not Transcription?</div>
+                <h2>
+                  “Just turn on captions” assumes English is their first language.{" "}
+                  <span className="accent">For many deaf people, it’s a second one.</span>
+                </h2>
+              </div>
+              <p className="not-trans-sub">
+                Speech-to-text captions solve hearing loss for late-deafened readers—not sign-first Deaf learners. Treating text transcription as equal access leaves out grammar, tone, and comprehension.
+              </p>
+            </div>
+
+            <div className="not-trans-grid">
+              <div className="not-trans-item">
+                <div className="not-trans-stat">≠</div>
+                <h3>Different Language &amp; Grammar</h3>
+                <p>
+                  ASL is an independent language with its own syntax and spatial word order—not English on the hands. Fluency in sign language does not guarantee effortless reading of rapid English text.
+                </p>
+                <span className="not-trans-src">ASL ≠ Signed English</span>
+              </div>
+
+              <div className="not-trans-item">
+                <div className="not-trans-stat red">4th grade</div>
+                <h3>The Written Reading Gap</h3>
+                <p>
+                  US national education data long reported a 4th-grade median English reading level among deaf high-school graduates—making dense, fast-paced lecture transcripts a constant cognitive barrier.
+                </p>
+                <span className="not-trans-src">IES / NCSER · Qi &amp; Mitchell</span>
+              </div>
+
+              <div className="not-trans-item">
+                <div className="not-trans-stat">0</div>
+                <h3>Facial Grammar &amp; STEM Loss</h3>
+                <p>
+                  Signers use eyebrow raises, head tilts, and amplitude to mark questions, negation, and emphasis. Captions drop all prosody—and auto-ASR routinely mangles STEM terms like <em>eigenvalue</em> or <em>Bernoulli</em>.
+                </p>
+                <span className="not-trans-src">0 Non-Manual Markers in Text</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Where Ishara Works */}
       <section className="section" style={{ paddingTop: "24px" }}>
         <div className="container">
