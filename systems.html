@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ishara — Systems Design &amp; Architecture (README)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/ishara-icon.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <nav>
     <div class="nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-mark">I</span>
+        <img src="assets/ishara-icon.svg" alt="Ishara" class="brand-logo" />
         <span>Ishara<span class="brand-dot">.</span></span>
       </a>
       <div class="nav-links">
@@ -44,7 +47,8 @@
         </div>
 
         <div class="readme-badges">
-          <span class="readme-badge"><span class="k">pipeline</span><span class="v red">Audio → Gloss (No ASR)</span></span>
+          <span class="readme-badge"><span class="k">pipeline</span><span class="v red">Audio → Gloss (No
+              ASR)</span></span>
           <span class="readme-badge"><span class="k">p95 latency</span><span class="v">~331 ms</span></span>
           <span class="readme-badge"><span class="k">audio</span><span class="v">16 kHz PCM</span></span>
           <span class="readme-badge"><span class="k">rig</span><span class="v">60 fps · 21-pt Hands</span></span>
@@ -53,86 +57,121 @@
 
         <h1>Ishara Systems Design &amp; Architecture</h1>
         <p class="readme-lead">
-          Instead of chaining slow <code>ASR → Text → Machine Translation</code> (which loses speaker prosody and mangles STEM terms), Ishara streams raw 16 kHz PCM audio directly to <strong>Gemini 3.8 Live</strong> for structured ASL Gloss + Non-Manual Marker generation, then renders co-articulated 21-point hand skeletons at 60 fps.
+          Instead of chaining slow <code>ASR → Text → Machine Translation</code> (which loses speaker prosody and
+          mangles STEM terms), Ishara streams raw 16 kHz PCM audio directly to <strong>Gemini 3.8 Live</strong> for
+          structured ASL Gloss + Non-Manual Marker generation, then renders co-articulated 21-point hand skeletons at 60
+          fps.
         </p>
 
         <blockquote class="readme-blockquote">
-          <strong>Design Principle:</strong> Audio goes straight to sign commands. Every new sign language requires a new sign library and grammar rules—never a rebuilt product.
+          <strong>Design Principle:</strong> Audio goes straight to sign commands. Every new sign language requires a
+          new sign library and grammar rules—never a rebuilt product.
         </blockquote>
 
         <!-- Section 1: Information Flow Graph -->
         <section id="flow" class="readme-section" style="margin-top: 0; padding-top: 24px;">
           <h2><span class="hash">##</span> 1. End-to-End Information Flow</h2>
           <p>
-            Signal paths from live audio capture and human WLASL reference clips through Gemini 3.8 Live inference, 3-tier motion lookup, and the 60 fps browser rig.
+            Signal paths from live audio capture and human WLASL reference clips through Gemini 3.8 Live inference,
+            3-tier motion lookup, and the 60 fps browser rig.
           </p>
 
           <div class="graph-card">
-            <svg viewBox="0 0 880 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="End-to-end information flow diagram">
+            <svg viewBox="0 0 880 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"
+              aria-label="End-to-end information flow diagram">
               <defs>
-                <marker id="arrowCoal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <marker id="arrowCoal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+                  orient="auto-start-reverse">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#1C1917" />
                 </marker>
-                <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+                  orient="auto-start-reverse">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C" />
                 </marker>
               </defs>
 
               <!-- Node 1: Ingest -->
               <rect x="14" y="40" width="150" height="86" rx="12" fill="#FAF8F5" stroke="#DFD8CA" stroke-width="1.5" />
-              <text x="26" y="64" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#B91C1C">01 · INGEST</text>
-              <text x="26" y="85" font-family="Inter, sans-serif" font-size="14.5" font-weight="700" fill="#1C1917">16 kHz PCM</text>
+              <text x="26" y="64" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700"
+                fill="#B91C1C">01 · INGEST</text>
+              <text x="26" y="85" font-family="Inter, sans-serif" font-size="14.5" font-weight="700" fill="#1C1917">16
+                kHz PCM</text>
               <text x="26" y="105" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">+ 1s Lookahead</text>
 
               <!-- Arrow 1 -> 2 -->
-              <line x1="164" y1="83" x2="204" y2="83" stroke="#1C1917" stroke-width="2" class="flow-pulse" marker-end="url(#arrowCoal)" />
+              <line x1="164" y1="83" x2="204" y2="83" stroke="#1C1917" stroke-width="2" class="flow-pulse"
+                marker-end="url(#arrowCoal)" />
 
               <!-- Node 2: Gateway -->
               <rect x="208" y="40" width="146" height="86" rx="12" fill="#FAF8F5" stroke="#DFD8CA" stroke-width="1.5" />
-              <text x="220" y="64" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#B91C1C">02 · GATEWAY</text>
-              <text x="220" y="85" font-family="Inter, sans-serif" font-size="14.5" font-weight="700" fill="#1C1917">WSS Pods</text>
-              <text x="220" y="105" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">Stateless Node.js</text>
+              <text x="220" y="64" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700"
+                fill="#B91C1C">02 · GATEWAY</text>
+              <text x="220" y="85" font-family="Inter, sans-serif" font-size="14.5" font-weight="700" fill="#1C1917">WSS
+                Pods</text>
+              <text x="220" y="105" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">Stateless
+                Node.js</text>
 
               <!-- Arrow 2 -> 3 -->
-              <line x1="354" y1="83" x2="394" y2="83" stroke="#B91C1C" stroke-width="2.2" class="flow-pulse" marker-end="url(#arrowRed)" />
+              <line x1="354" y1="83" x2="394" y2="83" stroke="#B91C1C" stroke-width="2.2" class="flow-pulse"
+                marker-end="url(#arrowRed)" />
 
               <!-- Node 3: Gemini 3.8 Live -->
               <rect x="398" y="32" width="176" height="102" rx="14" fill="#1C1917" />
-              <text x="412" y="57" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FCA5A5">03 · NATIVE MODEL</text>
-              <text x="412" y="80" font-family="Inter, sans-serif" font-size="15.5" font-weight="700" fill="#FAF8F5">Gemini 3.8 Live</text>
-              <text x="412" y="100" font-family="Inter, sans-serif" font-size="12.5" fill="#D6D3D1">Audio → ASL Gloss</text>
-              <text x="412" y="117" font-family="Inter, sans-serif" font-size="12.5" fill="#D6D3D1">+ NMM (Brows/Tilt)</text>
+              <text x="412" y="57" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700"
+                fill="#FCA5A5">03 · NATIVE MODEL</text>
+              <text x="412" y="80" font-family="Inter, sans-serif" font-size="15.5" font-weight="700"
+                fill="#FAF8F5">Gemini 3.8 Live</text>
+              <text x="412" y="100" font-family="Inter, sans-serif" font-size="12.5" fill="#D6D3D1">Audio → ASL
+                Gloss</text>
+              <text x="412" y="117" font-family="Inter, sans-serif" font-size="12.5" fill="#D6D3D1">+ NMM
+                (Brows/Tilt)</text>
 
               <!-- Arrow 3 -> 4 -->
-              <line x1="574" y1="83" x2="614" y2="83" stroke="#1C1917" stroke-width="2" class="flow-pulse" marker-end="url(#arrowCoal)" />
+              <line x1="574" y1="83" x2="614" y2="83" stroke="#1C1917" stroke-width="2" class="flow-pulse"
+                marker-end="url(#arrowCoal)" />
 
               <!-- Node 4: Cache -->
               <rect x="618" y="40" width="126" height="86" rx="12" fill="#FAF8F5" stroke="#DFD8CA" stroke-width="1.5" />
-              <text x="628" y="64" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#B91C1C">04 · CACHE</text>
-              <text x="628" y="85" font-family="Inter, sans-serif" font-size="14.5" font-weight="700" fill="#1C1917">Motion Pack</text>
-              <text x="628" y="105" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">RAM &lt; 0.05ms</text>
+              <text x="628" y="64" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700"
+                fill="#B91C1C">04 · CACHE</text>
+              <text x="628" y="85" font-family="Inter, sans-serif" font-size="14.5" font-weight="700"
+                fill="#1C1917">Motion Pack</text>
+              <text x="628" y="105" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">RAM &lt;
+                0.05ms</text>
 
               <!-- Arrow 4 -> 5 -->
-              <line x1="744" y1="83" x2="770" y2="83" stroke="#B91C1C" stroke-width="2.2" class="flow-pulse" marker-end="url(#arrowRed)" />
+              <line x1="744" y1="83" x2="770" y2="83" stroke="#B91C1C" stroke-width="2.2" class="flow-pulse"
+                marker-end="url(#arrowRed)" />
 
               <!-- Node 5: Rig -->
               <rect x="774" y="40" width="92" height="86" rx="12" fill="#B91C1C" />
-              <text x="784" y="64" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FEE2E2">05 · RIG</text>
-              <text x="784" y="85" font-family="Inter, sans-serif" font-size="14.5" font-weight="700" fill="#FAF8F5">60 fps</text>
+              <text x="784" y="64" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700"
+                fill="#FEE2E2">05 · RIG</text>
+              <text x="784" y="85" font-family="Inter, sans-serif" font-size="14.5" font-weight="700" fill="#FAF8F5">60
+                fps</text>
               <text x="784" y="105" font-family="Inter, sans-serif" font-size="12.5" fill="#FEE2E2">SLERP</text>
 
               <!-- Lower Branch: Cache Tiers & Studio QA -->
-              <path d="M 681 126 L 681 182" stroke="#78716C" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrowCoal)" />
-              <rect x="556" y="186" width="310" height="86" rx="12" fill="#FAF8F5" stroke="#DFD8CA" stroke-width="1.5" />
-              <text x="572" y="210" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#57534E">CACHE MISS FALLBACK</text>
-              <text x="572" y="232" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#1C1917">Tier 2: Redis Long-Tail (~4ms)</text>
-              <text x="572" y="253" font-family="Inter, sans-serif" font-size="13" fill="#57534E">Tier 3: Fingerspell Synth (21-pt)</text>
+              <path d="M 681 126 L 681 182" stroke="#78716C" stroke-width="1.5" stroke-dasharray="4 4"
+                marker-end="url(#arrowCoal)" />
+              <rect x="556" y="186" width="310" height="86" rx="12" fill="#FAF8F5" stroke="#DFD8CA"
+                stroke-width="1.5" />
+              <text x="572" y="210" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700"
+                fill="#57534E">CACHE MISS FALLBACK</text>
+              <text x="572" y="232" font-family="Inter, sans-serif" font-size="13.5" font-weight="600"
+                fill="#1C1917">Tier 2: Redis Long-Tail (~4ms)</text>
+              <text x="572" y="253" font-family="Inter, sans-serif" font-size="13" fill="#57534E">Tier 3: Fingerspell
+                Synth (21-pt)</text>
 
-              <path d="M 486 134 L 486 182" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrowRed)" />
+              <path d="M 486 134 L 486 182" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4 4"
+                marker-end="url(#arrowRed)" />
               <rect x="14" y="186" width="510" height="86" rx="12" fill="#FAF8F5" stroke="#DFD8CA" stroke-width="1.5" />
-              <text x="30" y="210" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#B91C1C">ISHARA STUDIO + DEAF QA LOOP</text>
-              <text x="30" y="232" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#1C1917">Interactive Gloss Editor → Swap Signs / Fingerspell STEM Terms</text>
-              <text x="30" y="253" font-family="Inter, sans-serif" font-size="13" fill="#57534E">BullMQ + Headless WebGL + FFmpeg Worker → Single Composited MP4</text>
+              <text x="30" y="210" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700"
+                fill="#B91C1C">ISHARA STUDIO + DEAF QA LOOP</text>
+              <text x="30" y="232" font-family="Inter, sans-serif" font-size="13.5" font-weight="600"
+                fill="#1C1917">Interactive Gloss Editor → Swap Signs / Fingerspell STEM Terms</text>
+              <text x="30" y="253" font-family="Inter, sans-serif" font-size="13" fill="#57534E">BullMQ + Headless WebGL
+                + FFmpeg Worker → Single Composited MP4</text>
             </svg>
             <div class="graph-caption">
               <span>Fig 1. Live streaming &amp; Studio export information flow</span>
@@ -145,17 +184,23 @@
         <section id="physics-lab" class="readme-section">
           <h2><span class="hash">##</span> 2. Live Finger Tracking → Avatar Retargeting (<code>"PHYSICS"</code>)</h2>
           <p>
-            Every sign in Ishara’s motion pack starts from a real Deaf signer recording. Below, MediaPipe Pose + 21-point Hand Landmarker tracks the human signer’s fingers in real time (<strong>left</strong>), retargets those coordinates into canonical shoulder-normalized space (<strong>center</strong>), and drives our 2D avatar rig frame-for-frame (<strong>right</strong>).
+            Every sign in Ishara’s motion pack starts from a real Deaf signer recording. Below, MediaPipe Pose +
+            21-point Hand Landmarker tracks the human signer’s fingers in real time (<strong>left</strong>), retargets
+            those coordinates into canonical shoulder-normalized space (<strong>center</strong>), and drives our 2D
+            avatar rig frame-for-frame (<strong>right</strong>).
           </p>
 
           <div class="tracking-lab">
             <div class="tracking-toolbar">
               <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                <span class="readme-badge"><span class="k">WLASL CLIP</span><span class="v red">PHYSICS (94 frames · 3.76s)</span></span>
+                <span class="readme-badge"><span class="k">WLASL CLIP</span><span class="v red">PHYSICS (94 frames ·
+                    3.76s)</span></span>
               </div>
               <div style="display:flex; gap:8px;">
-                <button id="toggleOverlayBtn" class="btn" style="padding:7px 14px; font-size:12px;">Tracking Overlay: ON</button>
-                <button id="togglePlayBtn" class="btn btn-primary" style="padding:7px 14px; font-size:12px;">Pause</button>
+                <button id="toggleOverlayBtn" class="btn" style="padding:7px 14px; font-size:12px;">Tracking Overlay:
+                  ON</button>
+                <button id="togglePlayBtn" class="btn btn-primary"
+                  style="padding:7px 14px; font-size:12px;">Pause</button>
               </div>
             </div>
 
@@ -214,31 +259,41 @@
         <section id="latency" class="readme-section">
           <h2><span class="hash">##</span> 3. Latency Budget &amp; Pipeline Comparison</h2>
           <p>
-            Removing the intermediate ASR transcription step cuts end-to-end latency by ~5× and keeps live conversation under the 500 ms conversational threshold.
+            Removing the intermediate ASR transcription step cuts end-to-end latency by ~5× and keeps live conversation
+            under the 500 ms conversational threshold.
           </p>
 
           <div class="graph-card">
-            <svg viewBox="0 0 840 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Latency comparison bar chart">
+            <svg viewBox="0 0 840 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"
+              aria-label="Latency comparison bar chart">
               <!-- 500ms threshold line (x = 190 + (500/2000)*580 = 335) -->
               <line x1="335" y1="18" x2="335" y2="156" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5 4" />
-              <text x="342" y="28" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#B91C1C">500ms live threshold</text>
+              <text x="342" y="28" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700"
+                fill="#B91C1C">500ms live threshold</text>
 
               <!-- Row 1: Cascaded ASR -->
-              <text x="12" y="65" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#57534E">Cascaded ASR → MT</text>
+              <text x="12" y="65" font-family="Inter, sans-serif" font-size="13.5" font-weight="600"
+                fill="#57534E">Cascaded ASR → MT</text>
               <rect x="190" y="45" width="226" height="28" rx="5" fill="#D6D3D1" />
-              <text x="198" y="64" font-family="ui-monospace, monospace" font-size="11.5" fill="#1C1917">ASR ~780ms</text>
+              <text x="198" y="64" font-family="ui-monospace, monospace" font-size="11.5" fill="#1C1917">ASR
+                ~780ms</text>
               <rect x="418" y="45" width="122" height="28" rx="5" fill="#A8A29E" />
-              <text x="426" y="64" font-family="ui-monospace, monospace" font-size="11.5" fill="#1C1917">MT ~420ms</text>
+              <text x="426" y="64" font-family="ui-monospace, monospace" font-size="11.5" fill="#1C1917">MT
+                ~420ms</text>
               <rect x="542" y="45" width="188" height="28" rx="5" fill="#78716C" />
-              <text x="550" y="64" font-family="ui-monospace, monospace" font-size="11.5" fill="#FAF8F5">Sign ~650ms</text>
-              <text x="738" y="64" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#57534E">1,850ms+</text>
+              <text x="550" y="64" font-family="ui-monospace, monospace" font-size="11.5" fill="#FAF8F5">Sign
+                ~650ms</text>
+              <text x="738" y="64" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700"
+                fill="#57534E">1,850ms+</text>
 
               <!-- Row 2: Ishara Native -->
-              <text x="12" y="123" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1C1917">Ishara Native Live</text>
+              <text x="12" y="123" font-family="Inter, sans-serif" font-size="13.5" font-weight="700"
+                fill="#1C1917">Ishara Native Live</text>
               <rect x="190" y="103" width="14" height="28" rx="4" fill="#57534E" />
               <rect x="206" y="103" width="80" height="28" rx="4" fill="#B91C1C" />
               <rect x="288" y="103" width="10" height="28" rx="4" fill="#1C1917" />
-              <text x="306" y="122" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1C1917">~331ms p95 (35ms + 280ms + 0.05ms + 16ms)</text>
+              <text x="306" y="122" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700"
+                fill="#1C1917">~331ms p95 (35ms + 280ms + 0.05ms + 16ms)</text>
 
               <!-- Axis -->
               <line x1="190" y1="156" x2="770" y2="156" stroke="#DFD8CA" stroke-width="1" />
@@ -284,7 +339,8 @@
         <section id="cache-protocol" class="readme-section">
           <h2><span class="hash">##</span> 4. Zero-DB Motion Cache &amp; Wire Protocol</h2>
           <p>
-            Gemini 3.8 Live streams compact NDJSON sign commands over WebSockets. The browser resolves each gloss in RAM/IndexedDB in under <code>0.05 ms</code> and blends transitions using Catmull-Rom + SLERP interpolation.
+            Gemini 3.8 Live streams compact NDJSON sign commands over WebSockets. The browser resolves each gloss in
+            RAM/IndexedDB in under <code>0.05 ms</code> and blends transitions using Catmull-Rom + SLERP interpolation.
           </p>
           <pre class="readme-code"><span class="c-muted">// Streamed NDJSON frame from Gemini 3.8 Live -&gt; Client Rig</span>
 {
@@ -300,18 +356,21 @@
         <section id="scaling" class="readme-section">
           <h2><span class="hash">##</span> 5. Production Scaling Topology</h2>
           <p>
-            Interactive live streams and heavy Studio MP4 exports are isolated into independent horizontal tiers so export spikes never add jitter to live calls.
+            Interactive live streams and heavy Studio MP4 exports are isolated into independent horizontal tiers so
+            export spikes never add jitter to live calls.
           </p>
           <div class="grid-2">
             <div class="card">
               <div class="card-kicker">Realtime Tier</div>
               <h3>Horizontal WebSocket Gateway</h3>
-              <p>Stateless Node.js/TypeScript gateway pods terminate client WSS connections and hold warm upstream Gemini Live sessions, scaling cleanly behind a load balancer.</p>
+              <p>Stateless Node.js/TypeScript gateway pods terminate client WSS connections and hold warm upstream
+                Gemini Live sessions, scaling cleanly behind a load balancer.</p>
             </div>
             <div class="card">
               <div class="card-kicker">Batch Studio Tier</div>
               <h3>Ishara Studio Export Workers</h3>
-              <p>Subscription video jobs run asynchronously on BullMQ + headless WebGL + FFmpeg workers to output standalone, Corner PiP, or Side-by-Side MP4s.</p>
+              <p>Subscription video jobs run asynchronously on BullMQ + headless WebGL + FFmpeg workers to output
+                standalone, Corner PiP, or Side-by-Side MP4s.</p>
             </div>
           </div>
         </section>
@@ -367,9 +426,9 @@
       ];
 
       const FINGER_SPECS = [
-        { idx: [0, 1, 2, 3, 4],     widths: [5.5, 4.7, 3.8, 3.2] },
-        { idx: [0, 5, 6, 7, 8],     widths: [4.9, 4.2, 3.5, 2.9] },
-        { idx: [0, 9, 10, 11, 12],  widths: [4.9, 4.2, 3.5, 2.9] },
+        { idx: [0, 1, 2, 3, 4], widths: [5.5, 4.7, 3.8, 3.2] },
+        { idx: [0, 5, 6, 7, 8], widths: [4.9, 4.2, 3.5, 2.9] },
+        { idx: [0, 9, 10, 11, 12], widths: [4.9, 4.2, 3.5, 2.9] },
         { idx: [0, 13, 14, 15, 16], widths: [4.6, 3.9, 3.3, 2.7] },
         { idx: [0, 17, 18, 19, 20], widths: [4.1, 3.5, 3.0, 2.5] },
       ];
@@ -597,4 +656,5 @@
     })();
   </script>
 </body>
+
 </html>

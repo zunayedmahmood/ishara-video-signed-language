@@ -81,6 +81,13 @@ nav {
   font-weight: 700;
 }
 
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: block;
+}
+
 .brand-dot {
   color: var(--red);
 }

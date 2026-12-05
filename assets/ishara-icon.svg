@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <rect width="36" height="36" rx="9" fill="#1C1917"/>
+  <!-- Minimalist signing hand silhouette -->
+  <path d="M12.2 17.5V11.2a1.35 1.35 0 0 1 2.7 0v4.8" stroke="#FAF8F5" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M15.4 16V9.2a1.4 1.4 0 0 1 2.8 0V16" stroke="#FAF8F5" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M18.6 16v-5.6a1.35 1.35 0 0 1 2.7 0V16.8" stroke="#FAF8F5" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M21.7 16.8v-4.2a1.3 1.3 0 0 1 2.6 0v7.8c0 4.2-3 7.1-6.8 7.1-3.3 0-5.8-2.1-6.9-5.2l-1.5-3.8a1.35 1.35 0 0 1 2.45-1.15l1.25 2.15" stroke="#FAF8F5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crimson sign-motion accent -->
+  <circle cx="27.2" cy="9.2" r="2.4" fill="#B91C1C"/>
+</svg>
