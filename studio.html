@@ -790,10 +790,10 @@
     let exportCancelled = false;
     let blobUrl = null;
 
-    // Ubuntu Files Picker
+    // Ubuntu Files Picker (pre-select video on open)
     openUploadBtn.addEventListener("click", () => {
-      mockFileItem.classList.remove("selected");
-      confirmUploadBtn.disabled = true;
+      mockFileItem.classList.add("selected");
+      confirmUploadBtn.disabled = false;
       fileModal.classList.add("open");
     });
 
