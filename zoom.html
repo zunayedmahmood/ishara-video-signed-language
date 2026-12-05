@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishara — Zoom Meeting Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .zoom-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+    }
+
+    .zoom-layout {
+      display: grid;
+      grid-template-columns: 1.85fr 0.85fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 960px) {
+      .zoom-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left: Large Zoom Rectangle */
+    .zoom-stage {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+
+    .zoom-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Opaque White Pre-Join Overlay */
+    .join-overlay {
+      position: absolute;
+      inset: 0;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 10;
+      transition: opacity 0.25s ease;
+    }
+
+    .join-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .join-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--grey);
+    }
+
+    .zoom-pill-btn {
+      background-color: #0E72ED;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 34px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 24px rgba(14, 114, 237, 0.28);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .zoom-pill-btn:hover {
+      background-color: #0B5CC2;
+      transform: translateY(-1px);
+    }
+
+    /* Right: ASL Interpreter Panel */
+    .asl-panel {
+      background: var(--ivory-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .asl-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--grey);
+    }
+
+    .asl-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--grey);
+    }
+
+    .asl-status.live {
+      color: var(--red);
+    }
+
+    .asl-status .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .asl-panel-body {
+      flex: 1;
+      background: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .asl-panel-body video {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">I</span>
+        <span>Ishara<span class="brand-dot">.</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="index.html#systems">Systems & Scale</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="youtube.html">YT Live</a>
+        <a href="zoom.html" class="active">Zoom Demo</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="zoom-shell">
+    <div class="zoom-layout">
+      <!-- Left: Zoom Meeting (No Video Controls) -->
+      <div class="zoom-stage">
+        <div id="joinOverlay" class="join-overlay">
+          <div class="join-title">Engineering Key Review — Ready to connect</div>
+          <button id="joinBtn" class="zoom-pill-btn">Join meeting</button>
+        </div>
+        <video
+          id="zoomVideo"
+          src="assets/zoom-meeting.mp4"
+          playsinline
+          preload="auto"
+        ></video>
+      </div>
+
+      <!-- Right: Live ASL Interpreter -->
+      <aside class="asl-panel">
+        <div class="asl-panel-head">
+          <span>Ishara ASL Interpreter</span>
+          <span id="aslStatus" class="asl-status"><span class="dot"></span>Waiting</span>
+        </div>
+        <div class="asl-panel-body">
+          <video
+            id="aslVideo"
+            src="assets/ishara-zoom-asl.mp4"
+            muted
+            playsinline
+            preload="auto"
+          ></video>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const joinOverlay = document.getElementById("joinOverlay");
+    const joinBtn = document.getElementById("joinBtn");
+    const zoomVideo = document.getElementById("zoomVideo");
+    const aslVideo = document.getElementById("aslVideo");
+    const aslStatus = document.getElementById("aslStatus");
+
+    joinBtn.addEventListener("click", () => {
+      joinOverlay.classList.add("hidden");
+      aslStatus.classList.add("live");
+      aslStatus.innerHTML = '<span class="dot"></span>Interpreting';
+
+      zoomVideo.currentTime = 0;
+      aslVideo.currentTime = 0;
+      zoomVideo.play();
+      aslVideo.play();
+    });
+
+    zoomVideo.addEventListener("timeupdate", () => {
+      if (Math.abs(aslVideo.currentTime - zoomVideo.currentTime) > 0.12) {
+        aslVideo.currentTime = zoomVideo.currentTime;
+      }
+    });
+
+    zoomVideo.addEventListener("ended", () => {
+      aslStatus.classList.remove("live");
+      aslStatus.innerHTML = '<span class="dot"></span>Ended';
+    });
+  </script>
+</body>
+</html>

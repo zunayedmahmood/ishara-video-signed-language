@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishara — YT Live Transcription</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .yt-shell {
+      padding: 40px 0 64px;
+    }
+
+    .paste-card {
+      background: var(--ivory-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    .paste-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .paste-row { flex-direction: column; }
+    }
+
+    .paste-input {
+      flex: 1;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px 16px;
+      font-size: 14px;
+      color: var(--coal);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .paste-input:focus {
+      border-color: var(--coal);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--grey-light);
+      margin-top: 8px;
+    }
+
+    /* Loading Animation */
+    .loader-box {
+      display: none;
+      background: var(--ivory-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 24px;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .loader-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border);
+      border-top-color: var(--red);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .loader-step {
+      font-size: 14px;
+      color: var(--grey);
+      font-weight: 500;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Player Workspace */
+    .workspace {
+      display: none;
+    }
+
+    .workspace.visible {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @media (max-width: 900px) {
+      .workspace.visible { grid-template-columns: 1fr; }
+    }
+
+    .media-card {
+      background: var(--ivory-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .media-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--grey);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--red);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .video-box {
+      background: #111;
+      width: 100%;
+    }
+
+    .video-box video {
+      width: 100%;
+      display: block;
+    }
+
+    .asl-box {
+      background: var(--ivory);
+      width: 100%;
+    }
+
+    .asl-box video {
+      width: 100%;
+      display: block;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+    }
+
+    .yt-meta {
+      padding: 18px 20px;
+      background: var(--ivory);
+      border-top: 1px solid var(--border);
+    }
+
+    .yt-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+      color: var(--coal);
+    }
+
+    .channel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .channel-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .channel-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--coal);
+      color: var(--ivory);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.03em;
+      border: 2px solid var(--red);
+    }
+
+    .channel-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--coal);
+    }
+
+    .channel-sub {
+      font-size: 12px;
+      color: var(--grey-light);
+    }
+
+    .sync-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--ivory-card);
+      border: 1px solid var(--border);
+      color: var(--grey);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">I</span>
+        <span>Ishara<span class="brand-dot">.</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="index.html#systems">Systems & Scale</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="youtube.html" class="active">YT Live</a>
+        <a href="zoom.html">Zoom Demo</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container yt-shell">
+    <div class="paste-card">
+      <div class="section-label">YouTube Live Transcription</div>
+      <h1 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em;">Paste any educational YouTube link</h1>
+      <div class="paste-row">
+        <input
+          id="ytInput"
+          class="paste-input"
+          type="text"
+          placeholder="Paste a YouTube video URL here..."
+          autocomplete="off"
+        />
+        <button id="interpretBtn" class="btn btn-primary">Interpret Video</button>
+      </div>
+      <p class="hint">Click the input box to auto-fill the sample lecture URL, then press <strong>Interpret Video</strong>.</p>
+    </div>
+
+    <!-- Loading Animation -->
+    <div id="loaderBox" class="loader-box">
+      <div class="spinner"></div>
+      <div id="loaderStep" class="loader-step">Connecting to Gemini 3.8 Live audio stream…</div>
+    </div>
+
+    <!-- Synchronized Dual Player -->
+    <section id="workspace" class="workspace">
+      <!-- Left: Veritasium Video -->
+      <div class="media-card">
+        <div class="media-head">
+          <span>Source Lecture</span>
+          <span class="sync-badge">0.75× Pacing</span>
+        </div>
+        <div class="video-box">
+          <video id="ytVideo" src="assets/veritasium-1min-0.75x.mp4" controls playsinline preload="auto"></video>
+        </div>
+        <div class="yt-meta">
+          <div class="yt-title">Parallel Worlds Probably Exist. Here’s Why (1935 Einstein Thought Experiment)</div>
+          <div class="channel-row">
+            <div class="channel-info">
+              <div class="channel-logo">Ve</div>
+              <div>
+                <div class="channel-name">Veritasium</div>
+                <div class="channel-sub">16.8M subscribers • STEM Education</div>
+              </div>
+            </div>
+            <span class="sync-badge">YouTube ID: wHn7IhxZLnF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: ASL Avatar -->
+      <div class="media-card">
+        <div class="media-head">
+          <span>Ishara ASL Interpreter</span>
+          <span class="live-pill"><span class="live-dot"></span>Synced</span>
+        </div>
+        <div class="asl-box">
+          <video id="aslVideo" src="assets/ishara-veritasium-asl-0.75x.mp4" muted playsinline preload="auto"></video>
+        </div>
+        <div class="yt-meta">
+          <div style="font-size: 13px; color: var(--grey);">
+            Scrub, pause, or rewind the lecture on the left—the ASL interpreter stays frame-locked to the playhead.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DUMMY_YT_URL = "https://www.youtube.com/watch?v=wHn7IhxZLnF";
+    const ytInput = document.getElementById("ytInput");
+    const interpretBtn = document.getElementById("interpretBtn");
+    const loaderBox = document.getElementById("loaderBox");
+    const loaderStep = document.getElementById("loaderStep");
+    const workspace = document.getElementById("workspace");
+    const ytVideo = document.getElementById("ytVideo");
+    const aslVideo = document.getElementById("aslVideo");
+
+    // Apply pre-selected dummy YouTube link once clicked
+    ytInput.addEventListener("click", () => {
+      if (!ytInput.value.trim()) {
+        ytInput.value = DUMMY_YT_URL;
+      }
+    });
+
+    function loadExperience() {
+      if (!ytInput.value.trim()) {
+        ytInput.value = DUMMY_YT_URL;
+      }
+      workspace.classList.remove("visible");
+      loaderBox.classList.add("visible");
+      loaderStep.textContent = "Connecting to Gemini 3.8 Live audio stream…";
+
+      setTimeout(() => {
+        loaderStep.textContent = "Buffering 16 kHz PCM & generating ASL Gloss timeline…";
+      }, 450);
+
+      setTimeout(() => {
+        loaderStep.textContent = "Loading Tier-1 ASL Motion Pack…";
+      }, 900);
+
+      setTimeout(() => {
+        loaderBox.classList.remove("visible");
+        workspace.classList.add("visible");
+        ytVideo.currentTime = 0;
+        aslVideo.currentTime = 0;
+      }, 1350);
+    }
+
+    interpretBtn.addEventListener("click", loadExperience);
+    ytInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") loadExperience();
+    });
+
+    // Lockstep Synchronization (Play, Pause, Seek, Rewind)
+    ytVideo.addEventListener("play", () => {
+      aslVideo.currentTime = ytVideo.currentTime;
+      aslVideo.play();
+    });
+
+    ytVideo.addEventListener("pause", () => {
+      aslVideo.pause();
+      aslVideo.currentTime = ytVideo.currentTime;
+    });
+
+    ytVideo.addEventListener("seeking", () => {
+      aslVideo.currentTime = ytVideo.currentTime;
+    });
+
+    ytVideo.addEventListener("seeked", () => {
+      aslVideo.currentTime = ytVideo.currentTime;
+      if (!ytVideo.paused) aslVideo.play();
+    });
+
+    ytVideo.addEventListener("timeupdate", () => {
+      if (Math.abs(aslVideo.currentTime - ytVideo.currentTime) > 0.12) {
+        aslVideo.currentTime = ytVideo.currentTime;
+      }
+    });
+
+    ytVideo.addEventListener("ended", () => {
+      aslVideo.pause();
+    });
+  </script>
+</body>
+</html>

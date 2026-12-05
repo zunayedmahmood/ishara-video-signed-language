@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishara — Real-Time AI Sign Language Interpretation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">I</span>
+        <span>Ishara<span class="brand-dot">.</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Overview</a>
+        <a href="#systems">Systems & Scale</a>
+        <a href="#pricing">Pricing</a>
+        <a href="youtube.html">YT Live</a>
+        <a href="zoom.html">Zoom Demo</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">SDG Target 4.5 • Inclusive Education & Accessibility</div>
+      <h1>Making every lecture, video, and meeting accessible in sign language.</h1>
+      <p>
+        Millions of Deaf and Hard-of-Hearing learners are locked out of open STEM education—auto-captions fail on technical terms, and human interpreters are scarce. Ishara translates live speech directly into expressive American Sign Language (ASL) through a real-time avatar.
+      </p>
+      <div class="hero-actions">
+        <a href="youtube.html" class="btn btn-primary">Try YT Live Transcription</a>
+        <a href="zoom.html" class="btn btn-red">Launch Zoom Meeting Demo</a>
+        <a href="#systems" class="btn">Read Systems Design</a>
+      </div>
+    </section>
+
+    <!-- Impact & Context -->
+    <section class="section">
+      <div class="section-label">The Gap</div>
+      <h2 class="section-title">Why Ishara exists</h2>
+      <p class="section-sub">
+        In low-support contexts like Bangladesh, educational parity is blocked by a severe shortage of trained interpreters and brittle automatic captions.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-num">2M<span>+</span></div>
+          <h3>Sign-Language Users</h3>
+          <p>Estimated sign-language users in Bangladesh alone, relying on roughly 12 active professional interpreters.</p>
+        </div>
+        <div class="card">
+          <div class="stat-num">60<span>%</span></div>
+          <h3>Excluded from School</h3>
+          <p>Children with disabilities aged 5–17 remain out of formal education without accessible learning tools.</p>
+        </div>
+        <div class="card">
+          <div class="stat-num">1,650<span>h</span></div>
+          <h3>Continuous ASL Corpora</h3>
+          <p>Scoping our MVP to English → ASL leverages YouTube-ASL, WLASL, ASL STEM Wiki, OpenASL, and How2Sign.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section class="section">
+      <div class="section-label">Who We Serve</div>
+      <h2 class="section-title">Built for learners, creators, and public institutions</h2>
+      <p class="section-sub">
+        Ishara pairs a free live interpretation experience for learners with a subscription studio for organizations.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Deaf & HoH Students</h3>
+          <p>Paste any YouTube STEM playlist—Vsauce, Veritasium, Mark Rober, or university lectures—and learn with a synchronized ASL avatar.</p>
+        </div>
+        <div class="card">
+          <h3>EdTech & Creators</h3>
+          <p>Embed an ASL interpreter in the corner or side-by-side of course videos using Ishara Studio's one-click MP4 export.</p>
+        </div>
+        <div class="card">
+          <h3>Transit, Gov & Meetings</h3>
+          <p>Real-time interpretation for Zoom meetings and pre-generated ASL announcements for railways, airports, and workplace safety.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Systems Design & Scalability -->
+    <section id="systems" class="section">
+      <div class="section-label">Engineering</div>
+      <h2 class="section-title">Systems design & scalability</h2>
+      <p class="section-sub">
+        Instead of chaining slow ASR → Text → MT (which loses speaker prosody and mangles STEM vocabulary), Ishara streams raw audio directly to Gemini 3.8 Live for structured ASL Gloss + Non-Manual Marker generation.
+      </p>
+
+      <div class="arch-flow">
+        <div class="arch-step">
+          <div class="step-num">01 / INGEST</div>
+          <h4>16 kHz PCM Stream</h4>
+          <p>Continuous audio waveform piped over persistent WebSockets with a 1s lookahead buffer for YouTube sync.</p>
+        </div>
+        <div class="arch-step">
+          <div class="step-num">02 / INFERENCE</div>
+          <h4>Gemini 3.8 Live</h4>
+          <p>Outputs ASL-ordered Gloss + facial expression (NMM) NDJSON directly from acoustic tone & stress.</p>
+        </div>
+        <div class="arch-step">
+          <div class="step-num">03 / CACHE</div>
+          <h4>Zero-DB Motion Pack</h4>
+          <p>Core 2,500+ quantized skeletal clips cached in browser RAM/IndexedDB (&lt;0.05ms lookup) + Redis long-tail.</p>
+        </div>
+        <div class="arch-step">
+          <div class="step-num">04 / RENDER</div>
+          <h4>Co-Articulated Rig</h4>
+          <p>Smooth Catmull-Rom / SLERP transitions across 21-point hands and facial grammar at sub-500ms p95.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Horizontal WebSocket Gateway</h3>
+          <p>Stateless Node.js/TypeScript gateway pods terminate client WSS connections and hold warm upstream Gemini Live sessions, scaling cleanly behind a load balancer.</p>
+        </div>
+        <div class="card">
+          <h3>Ishara Studio Export Workers</h3>
+          <p>Subscription video jobs run asynchronously on BullMQ + headless WebGL + FFmpeg workers to output standalone, Corner PiP, or Side-by-Side MP4s.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">Simple subscription, zero credit friction</h2>
+      <p class="section-sub">
+        Free for individual learners watching open educational content. Flat subscription for creators, schools, and B2B teams.
+      </p>
+      <div class="grid-3">
+        <div class="pricing-card">
+          <div>
+            <h3>Learner</h3>
+            <div class="price-tag">$0 <span>/ forever</span></div>
+            <p style="font-size:14px; color:var(--grey);">Open access to educational YouTube interpretation.</p>
+            <ul class="feature-list">
+              <li>Unlimited YouTube URL interpretation</li>
+              <li>Real-time ASL avatar & captions</li>
+              <li>STEM & lecture vocabulary harness</li>
+            </ul>
+          </div>
+          <a href="youtube.html" class="btn">Launch YT Live</a>
+        </div>
+
+        <div class="pricing-card featured">
+          <div>
+            <h3>Ishara Studio Pro</h3>
+            <div class="price-tag">$19 <span>/ month</span></div>
+            <p style="font-size:14px; color:var(--grey);">For educators, YouTubers, and small teams.</p>
+            <ul class="feature-list">
+              <li>Pre-generate ASL MP4s for uploaded videos</li>
+              <li>Export Side-by-Side, Corner PiP, or Avatar-only</li>
+              <li>Interactive gloss review & tweak editor</li>
+              <li>Live Zoom meeting interpreter overlay</li>
+            </ul>
+          </div>
+          <a href="zoom.html" class="btn btn-primary">Try Zoom Demo</a>
+        </div>
+
+        <div class="pricing-card">
+          <div>
+            <h3>Organization & Gov</h3>
+            <div class="price-tag">Custom <span>/ annual</span></div>
+            <p style="font-size:14px; color:var(--grey);">For railways, airports, universities & PSAs.</p>
+            <ul class="feature-list">
+              <li>Dedicated domain lexicon (transit, safety, medical)</li>
+              <li>Batch LMS & digital signage pipeline</li>
+              <li>SLA & custom brand avatar rigging</li>
+            </ul>
+          </div>
+          <a href="#systems" class="btn">View Architecture</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Demos -->
+    <section class="section">
+      <div class="section-label">Interactive Prototypes</div>
+      <h2 class="section-title">Explore the live experiences</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>YouTube Live Transcription</h3>
+          <p style="margin-bottom:18px;">Paste a YouTube lecture link, watch the Veritasium 0.75× clip load with channel branding, and scrub/rewind with synchronized ASL.</p>
+          <a href="youtube.html" class="btn btn-primary">Open YT Live Page →</a>
+        </div>
+        <div class="card">
+          <h3>Zoom Meeting Demo</h3>
+          <p style="margin-bottom:18px;">Click "Join meeting" to enter a clean, control-free Zoom call with a dedicated live ASL interpreter panel on the right.</p>
+          <a href="zoom.html" class="btn btn-red">Open Zoom Demo →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Ishara — Breaking barriers in STEM & public communication. Built for BUCC Aethermind Hackathon.
+  </footer>
+</body>
+</html>
