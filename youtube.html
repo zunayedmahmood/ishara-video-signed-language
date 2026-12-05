@@ -7,21 +7,23 @@
   <link rel="stylesheet" href="styles.css" />
   <style>
     .yt-shell {
-      padding: 40px 0 64px;
+      width: 100%;
+      padding: 16px 28px 40px;
     }
 
     .paste-card {
       background: var(--ivory-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 28px;
+      border-radius: 12px;
+      padding: 11px 18px;
+      margin-bottom: 18px;
+      max-width: 920px;
     }
 
     .paste-row {
       display: flex;
-      gap: 12px;
-      margin-top: 14px;
+      gap: 10px;
+      margin-top: 6px;
     }
 
     @media (max-width: 680px) {
@@ -32,9 +34,9 @@
       flex: 1;
       background: var(--ivory);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 13px 16px;
-      font-size: 14px;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
       color: var(--coal);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       outline: none;
@@ -46,9 +48,9 @@
     }
 
     .hint {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--grey-light);
-      margin-top: 8px;
+      margin-top: 4px;
     }
 
     /* Loading Animation */
@@ -95,15 +97,26 @@
     }
 
     .workspace.visible {
-      display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
-      gap: 24px;
-      align-items: start;
+      display: flex;
+      gap: 28px;
+      align-items: center;
       animation: fadeIn 0.4s ease;
     }
 
-    @media (max-width: 900px) {
-      .workspace.visible { grid-template-columns: 1fr; }
+    .yt-col {
+      flex: 0 0 60vw;
+      max-width: 60vw;
+    }
+
+    .asl-col {
+      flex: 0 0 400px;
+      max-width: 400px;
+      align-self: center;
+    }
+
+    @media (max-width: 1020px) {
+      .workspace.visible { flex-direction: column; align-items: stretch; }
+      .yt-col, .asl-col { flex: none; max-width: 100%; width: 100%; }
     }
 
     .media-card {
@@ -242,10 +255,12 @@
     </div>
   </nav>
 
-  <main class="container yt-shell">
+  <main class="yt-shell">
     <div class="paste-card">
-      <div class="section-label">YouTube Live Transcription</div>
-      <h1 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em;">Paste any educational YouTube link</h1>
+      <div style="display:flex; align-items:baseline; gap:12px;">
+        <span class="section-label" style="margin-bottom:0;">YouTube Live Transcription</span>
+        <span style="font-size:13px; color:var(--grey);">Paste any educational YouTube link</span>
+      </div>
       <div class="paste-row">
         <input
           id="ytInput"
@@ -254,7 +269,7 @@
           placeholder="Paste a YouTube video URL here..."
           autocomplete="off"
         />
-        <button id="interpretBtn" class="btn btn-primary">Interpret Video</button>
+        <button id="interpretBtn" class="btn btn-primary" style="padding:8px 16px; font-size:13px;">Interpret Video</button>
       </div>
       <p class="hint">Click the input box to auto-fill the sample lecture URL, then press <strong>Interpret Video</strong>.</p>
     </div>
@@ -267,8 +282,8 @@
 
     <!-- Synchronized Dual Player -->
     <section id="workspace" class="workspace">
-      <!-- Left: Veritasium Video -->
-      <div class="media-card">
+      <!-- Left: Veritasium Video (60vw) -->
+      <div class="media-card yt-col">
         <div class="media-head">
           <span>Source Lecture</span>
           <span class="sync-badge">0.75× Pacing</span>
@@ -291,8 +306,8 @@
         </div>
       </div>
 
-      <!-- Right: ASL Avatar -->
-      <div class="media-card">
+      <!-- Right: ASL Avatar (centered at 50% of YT video height) -->
+      <div class="media-card asl-col">
         <div class="media-head">
           <span>Ishara ASL Interpreter</span>
           <span class="live-pill"><span class="live-dot"></span>Synced</span>
