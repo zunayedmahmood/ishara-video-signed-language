@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ishara — Real-Time AI Sign Language Interpretation</title>
+  <title>Ishara — Any Video, Signed</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
   <nav>
     <div class="nav-inner">
@@ -17,7 +15,7 @@
       </a>
       <div class="nav-links">
         <a href="index.html" class="active">Overview</a>
-        <a href="#systems">Systems & Scale</a>
+        <a href="systems.html">Systems Design</a>
         <a href="#pricing">Pricing</a>
         <a href="youtube.html">YT Live</a>
         <a href="zoom.html">Zoom Demo</a>
@@ -27,26 +25,23 @@
   </nav>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero (Edge-to-Edge with Torso Cut) -->
     <section class="hero">
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <div class="eyebrow">SDG Target 4.5 • Inclusive Education & Accessibility</div>
+            <div class="eyebrow">ইশারা (Ishara) • Any Video, Signed</div>
             <h1>Making every lecture, video, and meeting accessible in sign language.</h1>
             <p>
-              Millions of Deaf and Hard-of-Hearing learners are locked out of open STEM education—auto-captions fail on
-              technical terms, and human interpreters are scarce. Ishara translates live speech directly into expressive
-              American Sign Language (ASL) through a real-time avatar.
+              Paste a YouTube link or upload a video, and a sign language interpreter appears in sync. Signing should be a feature of every video player—as instant as captions, with Deaf signers in charge of quality.
             </p>
             <div class="hero-actions">
               <a href="youtube.html" class="btn btn-primary">Try YT Live Transcription</a>
               <a href="zoom.html" class="btn btn-red">Launch Zoom Meeting Demo</a>
             </div>
             <div class="hero-actions" style="margin-top: 10px;">
-              <a href="studio.html" class="btn" style="background:#44403C; color:#FAF8F5; border-color:#44403C;">Try
-                Custom Video</a>
-              <a href="#systems" class="btn">Read Systems Design</a>
+              <a href="studio.html" class="btn" style="background:#44403C; color:#FAF8F5; border-color:#44403C;">Try Custom Video</a>
+              <a href="systems.html" class="btn">Read Systems Design</a>
             </div>
           </div>
 
@@ -58,224 +53,152 @@
       </div>
     </section>
 
-    <!-- Impact & Context -->
+    <!-- The Problem (Pitch Deck Narrative) -->
     <section class="section sheet-top">
       <div class="container">
-      <div class="section-label">The Gap</div>
-      <h2 class="section-title">Why Ishara exists</h2>
-      <p class="section-sub">
-        In low-support contexts like Bangladesh, educational parity is blocked by a severe shortage of trained
-        interpreters and brittle automatic captions.
-      </p>
-      <div class="grid-3">
-        <div class="card">
-          <div class="stat-num">2M<span>+</span></div>
-          <h3>Sign-Language Users</h3>
-          <p>Estimated sign-language users in Bangladesh alone, relying on roughly 12 active professional interpreters.
-          </p>
+        <div class="section-label">The Problem</div>
+        <h2 class="section-title">500 hours uploaded every minute. Almost none of it signed.</h2>
+        <p class="section-sub">
+          The internet’s main classroom, newsroom, and help desk is video. For millions of deaf people whose first language is sign language, captions aren’t enough—and human interpreters can’t scale to recorded media.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="stat-num">70M<span>+</span></div>
+            <h3>Deaf People Worldwide</h3>
+            <p>Using 300+ sign languages as a first language—80%+ live in developing countries where interpreters are scarcest.</p>
+          </div>
+          <div class="card">
+            <div class="stat-num">~50<span>:1</span></div>
+            <h3>ASL Users per Interpreter</h3>
+            <p>Interpreters cost $75–120/hr and are booked for live events; recorded lectures, training, and health videos get nothing.</p>
+          </div>
+          <div class="card">
+            <div class="stat-num">0</div>
+            <h3>Facial Grammar in Captions</h3>
+            <p>ASL has its own grammar—eyebrows, head tilt, and space mark questions, negation, and emphasis. Text drops all of it.</p>
+          </div>
         </div>
-        <div class="card">
-          <div class="stat-num">60<span>%</span></div>
-          <h3>Excluded from School</h3>
-          <p>Children with disabilities aged 5–17 remain out of formal education without accessible learning tools.</p>
-        </div>
-        <div class="card">
-          <div class="stat-num">1,650<span>h</span></div>
-          <h3>Continuous ASL Corpora</h3>
-          <p>Our English → ASL MVP leverages YouTube-ASL, WLASL, ASL STEM Wiki, OpenASL, and How2Sign.</p>
-        </div>
-      </div>
-
-      <div class="compare-grid">
-        <div class="compare-card old">
-          <div class="card-kicker" style="color:var(--grey);">Traditional Cascaded Pipeline</div>
-          <h3 style="color:var(--coal);">ASR → Text Translation → Sign</h3>
-          <ul class="compare-list">
-            <li>× 1,500–3,500ms+ stacked latency (WhisperLive ~780ms @ 7.7% WER)</li>
-            <li>× Mangles STEM vocabulary (mitochondria, eigenvalue, quantum)</li>
-            <li>× Strips vocal stress, questions, and negation prosody</li>
-          </ul>
-        </div>
-        <div class="compare-card ours">
-          <div class="card-kicker" style="color:#F87171;">Ishara Native Multimodal Pipeline</div>
-          <h3>Audio Waveform → Gemini 3.8 Live → ASL Rig</h3>
-          <ul class="compare-list">
-            <li>✓ Sub-500ms p95 live (~0ms perceived with YouTube lookahead)</li>
-            <li>✓ Preserves speaker prosody as Non-Manual Markers (brows, head tilt)</li>
-            <li>✓ Zero-DB-hit playback via Tier-1 RAM/IndexedDB motion cache</li>
-          </ul>
-        </div>
-      </div>
       </div>
     </section>
 
     <div class="container">
-      <!-- Target Audience -->
-    <section class="section">
-      <div class="section-label">Who We Serve</div>
-      <h2 class="section-title">Built for learners, creators, and public institutions</h2>
-      <p class="section-sub">
-        Free live interpretation for students everywhere, paired with a subscription studio for creators and public infrastructure.
-      </p>
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-kicker">B2C • Open Education</div>
-          <h3>Deaf & HoH Students</h3>
-          <p>Paste any YouTube STEM playlist—Vsauce, Veritasium, Mark Rober, or university lectures—and learn with a
-            synchronized ASL avatar.</p>
-        </div>
-        <div class="card">
-          <div class="card-kicker">Creators & LMS</div>
-          <h3>EdTech Platforms</h3>
-          <p>Place an ASL interpreter in any corner or side-by-side of course videos using Custom Video's one-click
-            composited export.</p>
-        </div>
-        <div class="card">
-          <div class="card-kicker">B2B & Public Sector</div>
-          <h3>Transit, Gov & Meetings</h3>
-          <p>Live ASL interpretation for Zoom calls and pre-generated announcements for railways, airports, PSAs, and
-            workplace safety.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Systems Design & Scalability -->
-    <section id="systems" class="section">
-      <div class="section-label">Engineering</div>
-      <h2 class="section-title">Systems design & scalability</h2>
-      <p class="section-sub">
-        Instead of chaining slow ASR → Text → MT (which loses speaker prosody and mangles STEM vocabulary), Ishara
-        streams raw audio directly to Gemini 3.8 Live for structured ASL Gloss + Non-Manual Marker generation.
-      </p>
-
-      <div class="arch-flow">
-        <div class="arch-step">
-          <div class="step-num">01 / INGEST</div>
-          <h4>16 kHz PCM Stream</h4>
-          <p>Continuous audio waveform piped over persistent WebSockets with a 1s lookahead buffer for YouTube sync.</p>
-        </div>
-        <div class="arch-step">
-          <div class="step-num">02 / INFERENCE</div>
-          <h4>Gemini 3.8 Live</h4>
-          <p>Outputs ASL-ordered Gloss + facial expression (NMM) NDJSON directly from acoustic tone & stress.</p>
-        </div>
-        <div class="arch-step">
-          <div class="step-num">03 / CACHE</div>
-          <h4>Zero-DB Motion Pack</h4>
-          <p>Core 2,500+ quantized skeletal clips cached in browser RAM/IndexedDB (&lt;0.05ms lookup) + Redis long-tail.
-          </p>
-        </div>
-        <div class="arch-step">
-          <div class="step-num">04 / RENDER</div>
-          <h4>Co-Articulated Rig</h4>
-          <p>Smooth Catmull-Rom / SLERP transitions across 21-point hands and facial grammar at sub-500ms p95.</p>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>Horizontal WebSocket Gateway</h3>
-          <p>Stateless Node.js/TypeScript gateway pods terminate client WSS connections and hold warm upstream Gemini
-            Live sessions, scaling cleanly behind a load balancer.</p>
-        </div>
-        <div class="card">
-          <h3>Ishara Studio Export Workers</h3>
-          <p>Subscription video jobs run asynchronously on BullMQ + headless WebGL + FFmpeg workers to output
-            standalone, Corner PiP, or Side-by-Side MP4s.</p>
-        </div>
-      </div>
-
-      <div class="latency-bar">
-        <strong style="margin-right:4px;">Live Latency Budget:</strong>
-        <span class="lat-pill">PCM Uplink ~35ms</span>
-        <span>→</span>
-        <span class="lat-pill">Gemini 3.8 Live ~280ms</span>
-        <span>→</span>
-        <span class="lat-pill">Tier-1 RAM Cache &lt;0.05ms</span>
-        <span>→</span>
-        <span class="lat-pill">60fps Rig 16ms</span>
-        <span class="lat-pill total">Total ~330ms p95 (&lt;500ms)</span>
-      </div>
-    </section>
-
-    <!-- Pricing -->
-    <section id="pricing" class="section">
-      <div class="section-label">Pricing</div>
-      <h2 class="section-title">Simple subscription, zero credit friction</h2>
-      <p class="section-sub">
-        Free for individual learners watching open educational content. Flat subscription for creators, schools, and B2B
-        teams.
-      </p>
-      <div class="grid-3">
-        <div class="pricing-card">
-          <div>
-            <h3>Learner</h3>
-            <div class="price-tag">$0 <span>/ forever</span></div>
-            <p style="font-size:14px; color:var(--grey);">Open access to educational YouTube interpretation.</p>
-            <ul class="feature-list">
-              <li>Unlimited YouTube URL interpretation</li>
-              <li>Real-time ASL avatar & captions</li>
-              <li>STEM & lecture vocabulary harness</li>
-            </ul>
+      <!-- Product Suite -->
+      <section class="section">
+        <div class="section-label">The Solution</div>
+        <h2 class="section-title">Paste a link. Upload a video. Join a call.</h2>
+        <p class="section-sub">
+          One sign language engine powering three everyday workflows—starting with ASL, expanding to BSL and national sign languages next.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-kicker">Ishara Live • Free for Learners</div>
+            <h3>YouTube Interpretation</h3>
+            <p style="margin-bottom:16px;">Paste any YouTube lecture link and watch with a synchronized ASL interpreter—even through pauses and rewinds.</p>
+            <a href="youtube.html" style="font-size:13px; font-weight:600; color:var(--red);">Open YT Live →</a>
           </div>
-          <a href="youtube.html" class="btn">Launch YT Live</a>
-        </div>
-
-        <div class="pricing-card featured">
-          <div>
-            <h3>Ishara Studio Pro</h3>
-            <div class="price-tag">$19 <span>/ month</span></div>
-            <p style="font-size:14px; color:var(--grey);">For educators, YouTubers, and small teams.</p>
-            <ul class="feature-list">
-              <li>Pre-generate ASL MP4s for uploaded videos</li>
-              <li>Export Side-by-Side, Corner PiP, or Avatar-only</li>
-              <li>Interactive gloss review & tweak editor</li>
-              <li>Live Zoom meeting interpreter overlay</li>
-            </ul>
+          <div class="card">
+            <div class="card-kicker">Ishara Studio • Creators & Teams</div>
+            <h3>Custom Video Export</h3>
+            <p style="margin-bottom:16px;">Upload an MP4, choose corner placement and size, and download a ready-to-publish video with the ASL signer built in.</p>
+            <a href="studio.html" style="font-size:13px; font-weight:600; color:var(--red);">Open Custom Video →</a>
           </div>
-          <a href="zoom.html" class="btn btn-primary">Try Zoom Demo</a>
-        </div>
-
-        <div class="pricing-card">
-          <div>
-            <h3>Organization & Gov</h3>
-            <div class="price-tag">Custom <span>/ annual</span></div>
-            <p style="font-size:14px; color:var(--grey);">For railways, airports, universities & PSAs.</p>
-            <ul class="feature-list">
-              <li>Dedicated domain lexicon (transit, safety, medical)</li>
-              <li>Batch LMS & digital signage pipeline</li>
-              <li>SLA & custom brand avatar rigging</li>
-            </ul>
+          <div class="card">
+            <div class="card-kicker">Live Calls • Workplaces</div>
+            <h3>Zoom & Meeting Overlay</h3>
+            <p style="margin-bottom:16px;">Join live meetings with a dedicated, distraction-free ASL interpreter panel running in real time beside speakers.</p>
+            <a href="zoom.html" style="font-size:13px; font-weight:600; color:var(--red);">Open Zoom Demo →</a>
           </div>
-          <a href="#systems" class="btn">View Architecture</a>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Live Demos -->
-    <section class="section">
-      <div class="section-label">Interactive Prototypes</div>
-      <h2 class="section-title">Explore the live experiences</h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3>YouTube Live Transcription</h3>
-          <p style="margin-bottom:18px;">Paste a YouTube lecture link, watch the Veritasium 0.75× clip load with channel
-            branding, and scrub/rewind with synchronized ASL.</p>
-          <a href="youtube.html" class="btn btn-primary">Open YT Live Page →</a>
+      <!-- How It Works (4 Simple Product Steps) -->
+      <section class="section">
+        <div class="section-label">How It Works</div>
+        <h2 class="section-title">Four steps from speech to sign</h2>
+        <p class="section-sub">
+          Each new sign language needs a new sign library and grammar rules—not a new product.
+        </p>
+        <div class="arch-flow">
+          <div class="arch-step">
+            <div class="step-num">01 / LISTEN</div>
+            <h4>Take Audio Direct</h4>
+            <p>Paste a YouTube link in Live, upload an MP4/MOV/WebM in Custom Video, or connect a live meeting stream.</p>
+          </div>
+          <div class="arch-step">
+            <div class="step-num">02 / TRANSLATE</div>
+            <h4>Speech to ASL Grammar</h4>
+            <p>AI converts speech into ASL word order with facial grammar for questions, negation, and emphasis.</p>
+          </div>
+          <div class="arch-step">
+            <div class="step-num">03 / REVIEW</div>
+            <h4>Deaf-Reviewed Quality</h4>
+            <p>In Studio, reviewers can swap any sign or fingerspell technical terms; certified exports add Deaf review.</p>
+          </div>
+          <div class="arch-step">
+            <div class="step-num">04 / DELIVER</div>
+            <h4>Watch or Export</h4>
+            <p>Watch in sync on Live & Zoom, or export an MP4 with the signer positioned in any corner or side-by-side.</p>
+          </div>
         </div>
-        <div class="card">
-          <h3>Zoom Meeting Demo</h3>
-          <p style="margin-bottom:18px;">Click "Join meeting" to enter a clean, control-free Zoom call with a dedicated
-            live ASL interpreter panel on the right.</p>
-          <a href="zoom.html" class="btn btn-red">Open Zoom Demo →</a>
+      </section>
+
+      <!-- Pricing (From Pitch Deck) -->
+      <section id="pricing" class="section">
+        <div class="section-label">Plans</div>
+        <h2 class="section-title">Free for deaf viewers. Built for teams.</h2>
+        <p class="section-sub">
+          Ishara Live is free for deaf learners (60 minutes/day). Creators, universities, and organizations subscribe to Ishara Studio.
+        </p>
+        <div class="grid-3">
+          <div class="pricing-card">
+            <div>
+              <h3>Creator</h3>
+              <div class="price-tag">$19 <span>/ month</span></div>
+              <p style="font-size:14px; color:var(--grey);">For educators, YouTubers, and independent creators.</p>
+              <ul class="feature-list">
+                <li>60 Studio minutes per month</li>
+                <li>AI draft in ASL</li>
+                <li>3 export layouts (Corner, Side-by-Side, Signer-only)</li>
+              </ul>
+            </div>
+            <a href="studio.html" class="btn">Try Custom Video</a>
+          </div>
+
+          <div class="pricing-card featured">
+            <div>
+              <h3>Pro</h3>
+              <div class="price-tag">$79 <span>/ month</span></div>
+              <p style="font-size:14px; color:var(--grey);">For course teams, startups, and accessibility leads.</p>
+              <ul class="feature-list">
+                <li>300 Studio minutes per month</li>
+                <li>Interactive gloss review editor</li>
+                <li>Custom branding & 1080p export</li>
+                <li>Live Zoom interpreter overlay</li>
+              </ul>
+            </div>
+            <a href="zoom.html" class="btn btn-primary">Try Zoom Demo</a>
+          </div>
+
+          <div class="pricing-card">
+            <div>
+              <h3>Organization</h3>
+              <div class="price-tag">$12k <span>/ year, from</span></div>
+              <p style="font-size:14px; color:var(--grey);">For universities, broadcasters, transit & government.</p>
+              <ul class="feature-list">
+                <li>Team seats & SSO</li>
+                <li>Deaf-certified minutes</li>
+                <li>Dedicated API & LMS integration</li>
+              </ul>
+            </div>
+            <a href="systems.html" class="btn">View Systems Design</a>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
     </div>
   </main>
 
   <footer>
-    Ishara — Breaking barriers in STEM & public communication. Built for BUCC Aethermind Hackathon.
+    Ishara — Any video, signed. Built for BUCC Aethermind Hackathon.
   </footer>
 
   <script>
@@ -287,12 +210,12 @@
       const COAL = "#1C1917";
       const IVORY = "#FAF8F5";
       const PALM_FILL = "#EFEAE0";
-      const SIGN_DUR = 1.05; // seconds per sign
+      const SIGN_DUR = 1.05;
 
       const FINGER_SPECS = [
-        { idx: [0, 1, 2, 3, 4], widths: [6.5, 5.5, 4.5, 3.8] },
-        { idx: [0, 5, 6, 7, 8], widths: [5.8, 5.0, 4.2, 3.4] },
-        { idx: [0, 9, 10, 11, 12], widths: [5.8, 5.0, 4.2, 3.4] },
+        { idx: [0, 1, 2, 3, 4],     widths: [6.5, 5.5, 4.5, 3.8] },
+        { idx: [0, 5, 6, 7, 8],     widths: [5.8, 5.0, 4.2, 3.4] },
+        { idx: [0, 9, 10, 11, 12],  widths: [5.8, 5.0, 4.2, 3.4] },
         { idx: [0, 13, 14, 15, 16], widths: [5.4, 4.6, 3.9, 3.2] },
         { idx: [0, 17, 18, 19, 20], widths: [4.8, 4.2, 3.5, 2.9] },
       ];
@@ -325,7 +248,7 @@
 
       function drawAvatar(frame, nowSec) {
         const w = 600, h = 600;
-        ctx.clearRect(0, 0, w, h); // transparent background
+        ctx.clearRect(0, 0, w, h);
         const { pose, r_hand, l_hand } = frame;
         const pt = (p) => [p[0] * w, p[1] * h];
         const hx = pose.head[0] * w, hy = pose.head[1] * h;
@@ -339,7 +262,6 @@
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
-        // Torso & Neck
         ctx.fillStyle = IVORY;
         ctx.lineWidth = 3.2;
         ctx.beginPath();
@@ -356,7 +278,6 @@
         ctx.moveTo(hx + 16, hy + 48); ctx.lineTo(midS[0] + 20, midS[1]);
         ctx.stroke();
 
-        // Head & Face
         ctx.fillStyle = IVORY;
         ctx.beginPath();
         ctx.ellipse(hx, hy, 48, 62, 0, 0, Math.PI * 2);
@@ -380,7 +301,6 @@
         ctx.moveTo(hx - 12, hy + 28); ctx.quadraticCurveTo(hx, hy + 32, hx + 12, hy + 28);
         ctx.stroke();
 
-        // Tapered Arms
         function drawSeg(p0, p1, w0, w1) {
           const dx = p1[0] - p0[0], dy = p1[1] - p0[1];
           const ln = Math.hypot(dx, dy) || 1;
@@ -405,7 +325,6 @@
           ctx.beginPath(); ctx.arc(j[0], j[1], 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         });
 
-        // Volumetric 21-pt Hands
         [r_hand, l_hand].forEach(handPts => {
           const palmLoop = [0, 1, 2, 5, 9, 13, 17];
           ctx.fillStyle = PALM_FILL; ctx.strokeStyle = COAL; ctx.lineWidth = 2.2;
@@ -477,5 +396,4 @@
     })();
   </script>
 </body>
-
 </html>

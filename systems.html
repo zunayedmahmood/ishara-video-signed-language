@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishara — Systems Design & Architecture</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">I</span>
+        <span>Ishara<span class="brand-dot">.</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="systems.html" class="active">Systems Design</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="youtube.html">YT Live</a>
+        <a href="zoom.html">Zoom Demo</a>
+        <a href="studio.html">Custom Video</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="section" style="padding-top:48px;">
+      <div class="section-label">Engineering & Scalability</div>
+      <h1 class="section-title" style="font-size:36px;">No transcription step: audio goes straight to sign commands.</h1>
+      <p class="section-sub">
+        Instead of chaining slow ASR → Text → MT (which loses speaker prosody and mangles STEM vocabulary), Ishara streams raw 16 kHz PCM audio directly to Gemini 3.8 Live for structured ASL Gloss + Non-Manual Marker generation.
+      </p>
+
+      <div class="arch-flow">
+        <div class="arch-step">
+          <div class="step-num">01 / INGEST</div>
+          <h4>16 kHz PCM Stream</h4>
+          <p>Continuous audio waveform piped over persistent WebSockets with a 1s lookahead buffer for YouTube sync.</p>
+        </div>
+        <div class="arch-step">
+          <div class="step-num">02 / INFERENCE</div>
+          <h4>Gemini 3.8 Live</h4>
+          <p>Outputs ASL-ordered Gloss + facial expression (NMM) NDJSON directly from acoustic tone & stress.</p>
+        </div>
+        <div class="arch-step">
+          <div class="step-num">03 / CACHE</div>
+          <h4>Zero-DB Motion Pack</h4>
+          <p>Core 2,500+ quantized skeletal clips cached in browser RAM/IndexedDB (&lt;0.05ms lookup) + Redis long-tail.</p>
+        </div>
+        <div class="arch-step">
+          <div class="step-num">04 / RENDER</div>
+          <h4>Co-Articulated Rig</h4>
+          <p>Smooth Catmull-Rom / SLERP transitions across 21-point hands and facial grammar at sub-500ms p95.</p>
+        </div>
+      </div>
+
+      <div class="latency-bar">
+        <strong style="margin-right:4px;">Live Latency Budget:</strong>
+        <span class="lat-pill">PCM Uplink ~35ms</span>
+        <span>→</span>
+        <span class="lat-pill">Gemini 3.8 Live ~280ms</span>
+        <span>→</span>
+        <span class="lat-pill">Tier-1 RAM Cache &lt;0.05ms</span>
+        <span>→</span>
+        <span class="lat-pill">60fps Rig 16ms</span>
+        <span class="lat-pill total">Total ~330ms p95 (&lt;500ms)</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Why Audio-to-Gloss</div>
+      <h2 class="section-title">Eliminating the ASR bottleneck</h2>
+      <div class="compare-grid">
+        <div class="compare-card old">
+          <div class="card-kicker" style="color:var(--grey);">Traditional Cascaded Pipeline</div>
+          <h3 style="color:var(--coal);">ASR → Text Translation → Sign</h3>
+          <ul class="compare-list">
+            <li>× 1,500–3,500ms+ stacked latency (WhisperLive ~780ms @ 7.7% WER)</li>
+            <li>× Mangles STEM vocabulary (mitochondria, eigenvalue, quantum)</li>
+            <li>× Strips vocal stress, questions, and negation prosody</li>
+          </ul>
+        </div>
+        <div class="compare-card ours">
+          <div class="card-kicker" style="color:#F87171;">Ishara Native Multimodal Pipeline</div>
+          <h3>Audio Waveform → Gemini 3.8 Live → ASL Rig</h3>
+          <ul class="compare-list">
+            <li>✓ Sub-500ms p95 live (~0ms perceived with YouTube lookahead)</li>
+            <li>✓ Preserves speaker prosody as Non-Manual Markers (brows, head tilt)</li>
+            <li>✓ Zero-DB-hit playback via Tier-1 RAM/IndexedDB motion cache</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Infrastructure</div>
+      <h2 class="section-title">Built to scale across live streams & batch exports</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-kicker">Realtime Tier</div>
+          <h3>Horizontal WebSocket Gateway</h3>
+          <p>Stateless Node.js/TypeScript gateway pods terminate client WSS connections and hold warm upstream Gemini Live sessions, scaling cleanly behind a load balancer.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Batch Studio Tier</div>
+          <h3>Ishara Studio Export Workers</h3>
+          <p>Subscription video jobs run asynchronously on BullMQ + headless WebGL + FFmpeg workers to output standalone, Corner PiP, or Side-by-Side MP4s.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Ishara — Any video, signed. Built for BUCC Aethermind Hackathon.
+  </footer>
+</body>
+</html>
