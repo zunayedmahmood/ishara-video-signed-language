@@ -17,6 +17,8 @@ export default function SystemsPage() {
     const tfProgress = document.getElementById("tfProgress");
 
     if (!video || !overlayCanvas || !avatarCanvas) return;
+    video.muted = true;
+    video.play().catch(() => {});
     const oCtx = overlayCanvas.getContext("2d");
     const aCtx = avatarCanvas.getContext("2d");
 
@@ -453,7 +455,7 @@ export default function SystemsPage() {
                   <code>21-pt Hands</code>
                 </div>
                 <div className="human-video-wrap">
-                  <video id="physicsVideo" src="/assets/physics-human.mp4" autoplay muted loop playsinline></video>
+                  <video id="physicsVideo" src="/assets/physics-human.mp4" autoPlay muted loop playsInline></video>
                   <canvas id="trackingOverlay" width="480" height="360"></canvas>
                 </div>
               </div>
