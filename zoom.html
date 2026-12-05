@@ -293,7 +293,14 @@
         <div class="zoom-stage">
           <div id="joinOverlay" class="join-overlay">
             <div class="join-title">Engineering Key Review — Ready to connect</div>
-            <button id="joinBtn" class="zoom-pill-btn">Join meeting</button>
+            <div class="coach-anchor">
+              <button id="joinBtn" class="zoom-pill-btn">Join meeting</button>
+              <div id="zoomCoach" class="click-coach" style="right: -68px; top: 32px;">
+                <span class="coach-ring"></span>
+                <svg class="coach-cursor" viewBox="0 0 24 24" fill="#1C1917" stroke="#FAF8F5" stroke-width="1.6"><path d="M5 3l14 9-6.5 1.8L9.5 20z"/></svg>
+                <span class="coach-tag">Click to join</span>
+              </div>
+            </div>
           </div>
           <video id="zoomVideo" src="assets/zoom-meeting.mp4" playsinline preload="auto"></video>
         </div>

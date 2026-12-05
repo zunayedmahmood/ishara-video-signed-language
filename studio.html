@@ -322,8 +322,14 @@
     }
 
     @media (max-width: 680px) {
-      .nautilus-modal { grid-template-columns: 1fr; height: auto; }
-      .nautilus-side { display: none; }
+      .nautilus-modal {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .nautilus-side {
+        display: none;
+      }
     }
 
     .nautilus-side {
@@ -430,7 +436,9 @@
       cursor: pointer;
     }
 
-    .nautilus-win-btn:hover { background: #DCD9D5; }
+    .nautilus-win-btn:hover {
+      background: #DCD9D5;
+    }
 
     .nautilus-cols {
       display: grid;
@@ -508,7 +516,9 @@
       cursor: pointer;
     }
 
-    .nautilus-btn:hover { background: #F2F1EF; }
+    .nautilus-btn:hover {
+      background: #F2F1EF;
+    }
 
     .nautilus-btn.open {
       background: #E95420;
@@ -620,7 +630,14 @@
       <p>Upload a lecture, broadcast, or safety video to place a synchronized ASL interpreter directly onto your
         footage.</p>
       <div class="upload-actions">
-        <button id="openUploadBtn" class="btn btn-primary">Upload Video</button>
+        <div class="coach-anchor">
+          <button id="openUploadBtn" class="btn btn-primary">Upload Video</button>
+          <div id="studioCoach" class="click-coach" style="right: -76px; top: 28px;">
+            <span class="coach-ring"></span>
+            <svg class="coach-cursor" viewBox="0 0 24 24" fill="#1C1917" stroke="#FAF8F5" stroke-width="1.6"><path d="M5 3l14 9-6.5 1.8L9.5 20z"/></svg>
+            <span class="coach-tag">Click to browse</span>
+          </div>
+        </div>
       </div>
     </section>
 
