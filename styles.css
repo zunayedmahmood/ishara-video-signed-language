@@ -182,6 +182,7 @@ nav {
   align-items: center;
   justify-content: flex-end;
   margin-bottom: -186px;
+  transform: translateY(-40px);
   pointer-events: none;
 }
 
