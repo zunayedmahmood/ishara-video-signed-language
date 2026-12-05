@@ -1903,3 +1903,70 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Beating CTA Animation for YT Live, Zoom Demo & Custom Video Navbar Links */
+@keyframes nav-beat {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.32);
+  }
+  14% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 5px rgba(185, 28, 28, 0);
+  }
+  28% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.22);
+  }
+  42% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 6px rgba(185, 28, 28, 0);
+  }
+  60% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(185, 28, 28, 0);
+  }
+}
+
+.nav-links a[href="youtube.html"],
+.nav-links a[href="zoom.html"],
+.nav-links a[href="studio.html"] {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--ivory-card);
+  border: 1px solid rgba(185, 28, 28, 0.25);
+  color: var(--coal);
+  font-weight: 600;
+  animation: nav-beat 2.6s ease-in-out infinite;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-links a[href="zoom.html"] {
+  animation-delay: 0.25s;
+}
+
+.nav-links a[href="studio.html"] {
+  animation-delay: 0.5s;
+}
+
+.nav-links a[href="youtube.html"]:hover,
+.nav-links a[href="zoom.html"]:hover,
+.nav-links a[href="studio.html"]:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #FAF8F5;
+  animation-play-state: paused;
+}
+
+.nav-links a[href="youtube.html"].active,
+.nav-links a[href="zoom.html"].active,
+.nav-links a[href="studio.html"].active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #FAF8F5;
+  border-bottom: 1px solid var(--red);
+  padding-bottom: 6px;
+}
