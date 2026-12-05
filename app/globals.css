@@ -2086,3 +2086,116 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =========================================================
+   MOBILE & TABLET RESPONSIVENESS (<= 900px / <= 640px)
+   ========================================================= */
+.readme-shell > *,
+.readme-doc,
+.readme-section,
+.graph-card,
+.readme-table-wrap {
+  min-width: 0;
+}
+
+.readme-code {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+  .container,
+  .container-wide {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero {
+    padding: 32px 0 28px;
+  }
+
+  .hero-copy {
+    padding-bottom: 12px;
+  }
+
+  .hero-asl {
+    margin-bottom: -115px;
+    transform: none;
+    justify-content: flex-end;
+  }
+
+  .hero-asl canvas {
+    max-width: 320px;
+  }
+
+  .hero-asl-word {
+    bottom: 130px;
+  }
+
+  .standard-box,
+  .sdg-card {
+    padding: 30px 20px;
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-inner {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .nav-links {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: 13px;
+  }
+
+  .nav-links a[href="/youtube"],
+  .nav-links a[href="/zoom"],
+  .nav-links a[href="/studio"] {
+    padding: 5px 10px;
+    font-size: 12.5px;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .editorial-stats {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .readme-doc {
+    padding: 20px 14px;
+    border-radius: 14px;
+  }
+
+  .readme-code {
+    font-size: 12px;
+    padding: 14px;
+  }
+
+  .sdg-metrics {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .click-coach {
+    display: none;
+  }
+}

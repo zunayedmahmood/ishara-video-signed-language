@@ -219,7 +219,7 @@
       background: currentColor;
     }
 
-    .asl-panel-.zoom-page-wrap {
+    .asl-panel-body {
       position: relative;
       flex: 1;
       background: var(--ivory);
