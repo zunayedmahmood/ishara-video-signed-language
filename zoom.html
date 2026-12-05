@@ -131,11 +131,33 @@
     }
 
     .asl-panel-body {
+      position: relative;
       flex: 1;
       background: var(--ivory);
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .gloss-overlay {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(28, 25, 23, 0.75);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .gloss-overlay.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .asl-panel-body video {
@@ -194,6 +216,7 @@
             playsinline
             preload="auto"
           ></video>
+          <div id="glossOverlay" class="gloss-overlay"></div>
         </div>
       </aside>
     </div>
@@ -205,6 +228,45 @@
     const zoomVideo = document.getElementById("zoomVideo");
     const aslVideo = document.getElementById("aslVideo");
     const aslStatus = document.getElementById("aslStatus");
+    const glossOverlay = document.getElementById("glossOverlay");
+
+    const ZOOM_SEGMENTS = [
+      [1.5,  8.8,  ["hello", "name", "date", "february", "this", "engineering", "key", "review"]],
+      [8.8,  14.9, ["now", "i", "have", "number", "four", "agenda"]],
+      [14.9, 21.0, ["proposal", "break", "this", "meeting", "four", "key", "review", "now", "this"]],
+      [21.0, 26.3, ["development", "quality", "security", "ux"]],
+      [26.3, 31.0, ["support", "do", "key", "review", "past"]],
+      [31.0, 36.3, ["reason", "why", "increase", "show", "can", "go", "deep"]],
+      [36.3, 41.0, ["increase", "important", "i", "team", "group"]],
+      [41.0, 45.4, ["give", "i", "more", "time", "focus", "new", "place", "allow", "change", "ask", "question"]],
+      [45.4, 50.8, ["create", "paper", "answer", "question", "inside", "meeting"]],
+      [50.8, 56.6, ["stop", "add", "three", "new", "meeting", "date", "proposal", "two", "month", "change"]],
+      [56.6, 60.0, ["month", "one", "quality", "month", "two"]],
+    ];
+
+    const zoomSchedule = [];
+    for (const [s, e, words] of ZOOM_SEGMENTS) {
+      const d = (e - s) / words.length;
+      words.forEach((w, i) => zoomSchedule.push({ word: w.toUpperCase(), start: s + i * d, end: s + (i + 1) * d }));
+    }
+
+    let lastWord = "";
+    let swapTimer = null;
+    function updateGlossLabel(t) {
+      const item = zoomSchedule.find(g => t >= g.start && t < g.end);
+      const word = item ? item.word : "";
+      if (word !== lastWord) {
+        lastWord = word;
+        clearTimeout(swapTimer);
+        glossOverlay.classList.remove("visible");
+        if (word) {
+          swapTimer = setTimeout(() => {
+            glossOverlay.textContent = word;
+            glossOverlay.classList.add("visible");
+          }, 120);
+        }
+      }
+    }
 
     joinBtn.addEventListener("click", () => {
       joinOverlay.classList.add("hidden");
@@ -221,11 +283,13 @@
       if (Math.abs(aslVideo.currentTime - zoomVideo.currentTime) > 0.12) {
         aslVideo.currentTime = zoomVideo.currentTime;
       }
+      updateGlossLabel(zoomVideo.currentTime);
     });
 
     zoomVideo.addEventListener("ended", () => {
       aslStatus.classList.remove("live");
       aslStatus.innerHTML = '<span class="dot"></span>Ended';
+      glossOverlay.classList.remove("visible");
     });
   </script>
 </body>

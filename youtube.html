@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,7 +28,9 @@
     }
 
     @media (max-width: 680px) {
-      .paste-row { flex-direction: column; }
+      .paste-row {
+        flex-direction: column;
+      }
     }
 
     .paste-input {
@@ -85,10 +88,22 @@
       font-weight: 500;
     }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Player Workspace */
@@ -116,8 +131,17 @@
     }
 
     @media (max-width: 1020px) {
-      .workspace.visible { flex-direction: column; align-items: stretch; }
-      .yt-col, .asl-col { flex: none; max-width: 100%; width: 100%; }
+      .workspace.visible {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .yt-col,
+      .asl-col {
+        flex: none;
+        max-width: 100%;
+        width: 100%;
+      }
     }
 
     .media-card {
@@ -165,6 +189,7 @@
     }
 
     .asl-box {
+      position: relative;
       background: var(--ivory);
       width: 100%;
     }
@@ -174,6 +199,27 @@
       display: block;
       aspect-ratio: 1 / 1;
       object-fit: contain;
+    }
+
+    .gloss-overlay {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(28, 25, 23, 0.75);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .gloss-overlay.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .yt-meta {
@@ -239,6 +285,7 @@
     }
   </style>
 </head>
+
 <body>
   <nav>
     <div class="nav-inner">
@@ -263,16 +310,13 @@
         <span style="font-size:13px; color:var(--grey);">Paste any educational YouTube link</span>
       </div>
       <div class="paste-row">
-        <input
-          id="ytInput"
-          class="paste-input"
-          type="text"
-          placeholder="Paste a YouTube video URL here..."
-          autocomplete="off"
-        />
-        <button id="interpretBtn" class="btn btn-primary" style="padding:8px 16px; font-size:13px;">Interpret Video</button>
+        <input id="ytInput" class="paste-input" type="text" placeholder="Paste a YouTube video URL here..."
+          autocomplete="off" />
+        <button id="interpretBtn" class="btn btn-primary" style="padding:8px 16px; font-size:13px;">Interpret
+          Video</button>
       </div>
-      <p class="hint">Click the input box to auto-fill the sample lecture URL, then press <strong>Interpret Video</strong>.</p>
+      <p class="hint">Click the input box to auto-fill the sample lecture URL, then press <strong>Interpret
+          Video</strong>.</p>
     </div>
 
     <!-- Loading Animation -->
@@ -307,6 +351,7 @@
       <div class="media-card asl-col">
         <div class="asl-box">
           <video id="aslVideo" src="assets/ishara-veritasium-asl-0.75x.mp4" muted playsinline preload="auto"></video>
+          <div id="glossOverlay" class="gloss-overlay"></div>
         </div>
         <div class="yt-meta">
           <div style="font-size: 13px; color: var(--grey);">
@@ -326,6 +371,60 @@
     const workspace = document.getElementById("workspace");
     const ytVideo = document.getElementById("ytVideo");
     const aslVideo = document.getElementById("aslVideo");
+    const glossOverlay = document.getElementById("glossOverlay");
+
+    const YT_SEGMENTS = [
+      [0.0,  1.2,  ["in", "year"]],
+      [1.2,  2.8,  ["think", "experiment"]],
+      [2.8,  4.6,  ["show", "physics", "break", "one"]],
+      [4.6,  7.0,  ["most", "important", "principle", "physics"]],
+      [7.0,  10.2, ["nothing", "can", "go", "fast", "speed", "light"]],
+      [10.2, 12.2, ["science", "think", "wrong"]],
+      [12.2, 15.2, ["they", "think", "old", "man"]],
+      [15.2, 17.0, ["old", "time"]],
+      [17.0, 20.2, ["stop", "accept", "physics"]],
+      [20.2, 22.2, ["because", "wrong"]],
+      [22.2, 24.4, ["year", "long"]],
+      [24.4, 27.2, ["one", "man", "paper"]],
+      [27.2, 30.4, ["something", "test"]],
+      [30.4, 34.0, ["science", "experiment", "surprise"]],
+      [34.0, 36.0, ["physics", "true", "break"]],
+      [36.0, 37.5, ["speed", "stop"]],
+      [37.5, 40.2, ["must", "something", "go", "fast"]],
+      [40.2, 43.0, ["light", "one", "place", "move"]],
+      [43.0, 46.2, ["about", "one", "surprise"]],
+      [46.2, 50.0, ["most", "experiment", "physics"]],
+      [50.0, 53.2, ["show", "true"]],
+      [53.2, 57.0, ["many", "place"]],
+      [57.0, 60.0, ["light", "disappear"]],
+      [60.0, 62.2, ["long", "show"]],
+      [62.2, 64.6, ["go", "move"]],
+    ];
+
+    const ytSchedule = [];
+    for (const [s, e, words] of YT_SEGMENTS) {
+      const s0 = s / 0.75, e0 = e / 0.75;
+      const d = (e0 - s0) / words.length;
+      words.forEach((w, i) => ytSchedule.push({ word: w.toUpperCase(), start: s0 + i * d, end: s0 + (i + 1) * d }));
+    }
+
+    let lastWord = "";
+    let swapTimer = null;
+    function updateGlossLabel(t) {
+      const item = ytSchedule.find(g => t >= g.start && t < g.end);
+      const word = item ? item.word : "";
+      if (word !== lastWord) {
+        lastWord = word;
+        clearTimeout(swapTimer);
+        glossOverlay.classList.remove("visible");
+        if (word) {
+          swapTimer = setTimeout(() => {
+            glossOverlay.textContent = word;
+            glossOverlay.classList.add("visible");
+          }, 120);
+        }
+      }
+    }
 
     // Apply pre-selected dummy YouTube link once clicked
     ytInput.addEventListener("click", () => {
@@ -387,11 +486,14 @@
       if (Math.abs(aslVideo.currentTime - ytVideo.currentTime) > 0.12) {
         aslVideo.currentTime = ytVideo.currentTime;
       }
+      updateGlossLabel(ytVideo.currentTime);
     });
 
     ytVideo.addEventListener("ended", () => {
       aslVideo.pause();
+      glossOverlay.classList.remove("visible");
     });
   </script>
 </body>
+
 </html>
