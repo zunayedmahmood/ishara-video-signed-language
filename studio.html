@@ -305,6 +305,222 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
     }
 
+    /* Ubuntu Light-Theme Files (Nautilus) Modal */
+    .nautilus-modal {
+      width: 100%;
+      max-width: 820px;
+      height: 490px;
+      background: #FFFFFF;
+      border: 1px solid #D4D2CF;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      color: #2E2E2E;
+      font-family: "Ubuntu", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    }
+
+    @media (max-width: 680px) {
+      .nautilus-modal { grid-template-columns: 1fr; height: auto; }
+      .nautilus-side { display: none; }
+    }
+
+    .nautilus-side {
+      background: #F6F5F4;
+      border-right: 1px solid #E2E0DD;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 8px;
+      font-size: 13px;
+    }
+
+    .nautilus-side-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 10px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #2E2E2E;
+    }
+
+    .nautilus-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      color: #3D3D3D;
+      cursor: default;
+      user-select: none;
+    }
+
+    .nautilus-nav-item.active {
+      background: #E4E2DF;
+      font-weight: 600;
+      color: #1C1917;
+    }
+
+    .nautilus-div {
+      height: 1px;
+      background: #E2E0DD;
+      margin: 8px 6px;
+    }
+
+    .nautilus-main {
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+    }
+
+    .nautilus-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #FAFAFA;
+      border-bottom: 1px solid #E6E4E1;
+    }
+
+    .nautilus-arrows {
+      display: flex;
+      gap: 4px;
+      color: #888;
+      font-size: 14px;
+    }
+
+    .nautilus-arrows span {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+    }
+
+    .nautilus-path {
+      flex: 1;
+      background: #EDEDEC;
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 13px;
+      color: #3D3D3D;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nautilus-win-btns {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nautilus-win-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: #EAE8E5;
+      color: #3D3D3D;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .nautilus-win-btn:hover { background: #DCD9D5; }
+
+    .nautilus-cols {
+      display: grid;
+      grid-template-columns: 1fr 90px 110px 32px;
+      padding: 10px 18px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6E6D6B;
+      border-bottom: 1px solid #F0EEEC;
+    }
+
+    .nautilus-files {
+      flex: 1;
+      padding: 6px 10px;
+      overflow-y: auto;
+    }
+
+    .nautilus-row {
+      display: grid;
+      grid-template-columns: 1fr 90px 110px 32px;
+      align-items: center;
+      padding: 9px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: #2E2E2E;
+      cursor: pointer;
+      transition: background-color 0.1s ease;
+    }
+
+    .nautilus-row:hover {
+      background: #F4F3F1;
+    }
+
+    .nautilus-row.selected {
+      background: #E95420;
+      color: #FFFFFF;
+    }
+
+    .nautilus-row.selected .nautilus-muted {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .nautilus-fname {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nautilus-muted {
+      font-size: 12px;
+      color: #6E6D6B;
+    }
+
+    .nautilus-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid #E6E4E1;
+      background: #FAFAFA;
+    }
+
+    .nautilus-btn {
+      padding: 7px 18px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #D4D2CF;
+      background: #FFFFFF;
+      color: #2E2E2E;
+      cursor: pointer;
+    }
+
+    .nautilus-btn:hover { background: #F2F1EF; }
+
+    .nautilus-btn.open {
+      background: #E95420;
+      border-color: #E95420;
+      color: #FFFFFF;
+    }
+
+    .nautilus-btn.open:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .modal-head {
       display: flex;
       justify-content: space-between;
@@ -405,9 +621,7 @@
         footage.</p>
       <div class="upload-actions">
         <button id="openUploadBtn" class="btn btn-primary">Upload Video</button>
-        <button id="dropboxBtn" class="btn">Import from Dropbox</button>
       </div>
-      <div id="dropboxNote" class="dropbox-note"></div>
     </section>
 
     <!-- 2. Processing Animation -->
@@ -453,25 +667,67 @@
     </section>
   </main>
 
-  <!-- Mock File Manager Modal -->
+  <!-- Ubuntu Light-Theme File Manager Modal -->
   <div id="fileModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <span>Select Video</span>
-        <button id="closeFileModal" class="btn" style="padding:4px 10px; font-size:12px;">✕</button>
-      </div>
-      <div class="modal-body">
-        <div id="mockFileItem" class="file-item">
-          <div>
-            <div class="file-name">tedtalk-1min.mp4</div>
-            <div class="file-meta">Do Not Be Afraid of Organic Chemistry (TEDx) • 58.9s • 4.3 MB</div>
-          </div>
-          <span style="font-size:12px; color:var(--grey);">MP4</span>
+    <div class="nautilus-modal">
+      <div class="nautilus-side">
+        <div class="nautilus-side-top">
+          <span>🔍</span>
+          <span>Files</span>
+          <span>☰</span>
         </div>
+        <div class="nautilus-nav-item"><span>🏠</span><span>Home</span></div>
+        <div class="nautilus-nav-item"><span>🕒</span><span>Recent</span></div>
+        <div class="nautilus-nav-item"><span>☆</span><span>Starred</span></div>
+        <div class="nautilus-nav-item"><span>🌐</span><span>Network</span></div>
+        <div class="nautilus-nav-item"><span>🗑</span><span>Trash</span></div>
+        <div class="nautilus-div"></div>
+        <div class="nautilus-nav-item"><span>📁</span><span>Documents</span></div>
+        <div class="nautilus-nav-item"><span>📁</span><span>Projects</span></div>
+        <div class="nautilus-nav-item"><span>🖼</span><span>Pictures</span></div>
+        <div class="nautilus-nav-item active"><span>🎞</span><span>Videos</span></div>
+        <div class="nautilus-nav-item"><span>⬇</span><span>Downloads</span></div>
       </div>
-      <div class="modal-foot">
-        <button id="cancelFileBtn" class="btn">Cancel</button>
-        <button id="confirmUploadBtn" class="btn btn-primary" disabled>Upload</button>
+
+      <div class="nautilus-main">
+        <div class="nautilus-header">
+          <div class="nautilus-arrows">
+            <span>‹</span>
+            <span>›</span>
+          </div>
+          <div class="nautilus-path">
+            <span>🏠 Home</span>
+            <span style="color:#999;">/</span>
+            <strong>Videos</strong>
+          </div>
+          <div class="nautilus-win-btns">
+            <button class="nautilus-win-btn" id="closeFileModal" title="Close">✕</button>
+          </div>
+        </div>
+
+        <div class="nautilus-cols">
+          <span>Name ⌃</span>
+          <span>Size</span>
+          <span>Modified</span>
+          <span></span>
+        </div>
+
+        <div class="nautilus-files">
+          <div id="mockFileItem" class="nautilus-row">
+            <div class="nautilus-fname">
+              <span>🎞</span>
+              <span>tedtalk-1min.mp4</span>
+            </div>
+            <span class="nautilus-muted">4.3 MB</span>
+            <span class="nautilus-muted">Just now</span>
+            <span class="nautilus-muted">☆</span>
+          </div>
+        </div>
+
+        <div class="nautilus-foot">
+          <button id="cancelFileBtn" class="nautilus-btn">Cancel</button>
+          <button id="confirmUploadBtn" class="nautilus-btn open" disabled>Open</button>
+        </div>
       </div>
     </div>
   </div>
@@ -500,8 +756,6 @@
   <script>
     const uploadCard = document.getElementById("uploadCard");
     const openUploadBtn = document.getElementById("openUploadBtn");
-    const dropboxBtn = document.getElementById("dropboxBtn");
-    const dropboxNote = document.getElementById("dropboxNote");
 
     const fileModal = document.getElementById("fileModal");
     const mockFileItem = document.getElementById("mockFileItem");
@@ -536,14 +790,8 @@
     let exportCancelled = false;
     let blobUrl = null;
 
-    // Dropbox button (visual only)
-    dropboxBtn.addEventListener("click", () => {
-      dropboxNote.textContent = "Dropbox connector is disabled in this local mockup — please use Upload Video.";
-    });
-
-    // Mock File Manager
+    // Ubuntu Files Picker
     openUploadBtn.addEventListener("click", () => {
-      dropboxNote.textContent = "";
       mockFileItem.classList.remove("selected");
       confirmUploadBtn.disabled = true;
       fileModal.classList.add("open");
@@ -552,6 +800,12 @@
     mockFileItem.addEventListener("click", () => {
       mockFileItem.classList.add("selected");
       confirmUploadBtn.disabled = false;
+    });
+
+    mockFileItem.addEventListener("dblclick", () => {
+      mockFileItem.classList.add("selected");
+      confirmUploadBtn.disabled = false;
+      confirmUploadBtn.click();
     });
 
     function hideFileModal() {
