@@ -1271,10 +1271,16 @@ footer {
    README-Style Systems Design Page
    ========================================================= */
 
+.container-wide {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
 .readme-shell {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 40px;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 36px;
   padding: 40px 0 80px;
   align-items: start;
 }
@@ -1289,7 +1295,7 @@ footer {
 }
 
 .readme-toc-title {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -1299,9 +1305,9 @@ footer {
 
 .readme-toc a {
   display: block;
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--grey);
-  padding: 6px 10px;
+  padding: 8px 12px;
   border-radius: 8px;
   border-left: 2px solid transparent;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -1317,7 +1323,7 @@ footer {
   background: var(--ivory);
   border: 1px solid var(--border);
   border-radius: 20px;
-  padding: 40px 44px;
+  padding: 44px 52px;
   box-shadow: 0 12px 32px rgba(28, 25, 23, 0.04);
 }
 
@@ -1331,15 +1337,15 @@ footer {
   margin-bottom: 24px;
   border-bottom: 1px solid var(--border);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--grey);
 }
 
 .readme-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 24px;
+  gap: 10px;
+  margin-bottom: 26px;
 }
 
 .readme-badge {
@@ -1349,7 +1355,7 @@ footer {
   overflow: hidden;
   border: 1px solid var(--border);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
@@ -1371,42 +1377,42 @@ footer {
 }
 
 .readme-doc h1 {
-  font-size: clamp(28px, 3.2vw, 38px);
+  font-size: clamp(34px, 3.6vw, 44px);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   color: var(--coal);
 }
 
 .readme-lead {
-  font-size: 16px;
+  font-size: 18px;
   color: var(--grey);
-  line-height: 1.65;
-  margin-bottom: 24px;
+  line-height: 1.7;
+  margin-bottom: 26px;
 }
 
 .readme-blockquote {
-  border-left: 3px solid var(--red);
+  border-left: 4px solid var(--red);
   background: var(--ivory-card);
-  padding: 14px 18px;
+  padding: 16px 22px;
   border-radius: 0 12px 12px 0;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--coal);
-  margin-bottom: 32px;
+  margin-bottom: 34px;
 }
 
 .readme-section {
-  padding-top: 32px;
-  margin-top: 32px;
+  padding-top: 36px;
+  margin-top: 36px;
   border-top: 1px solid var(--border);
 }
 
 .readme-section h2 {
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1415,14 +1421,14 @@ footer {
 .readme-section h2 .hash {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--red);
-  font-size: 18px;
+  font-size: 22px;
 }
 
 .readme-section > p {
-  font-size: 15px;
+  font-size: 17px;
   color: var(--grey);
-  margin-bottom: 20px;
-  line-height: 1.65;
+  margin-bottom: 22px;
+  line-height: 1.7;
 }
 
 /* Flow Graph Container */
@@ -1437,9 +1443,9 @@ footer {
 
 .graph-caption {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--grey);
-  margin-top: 10px;
+  margin-top: 12px;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -1477,8 +1483,8 @@ footer {
 
 .tracking-stage {
   display: grid;
-  grid-template-columns: 1fr 200px 1fr;
-  gap: 16px;
+  grid-template-columns: 1fr 220px 1fr;
+  gap: 18px;
   align-items: stretch;
 }
 
@@ -1486,27 +1492,27 @@ footer {
   background: var(--ivory);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 14px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .track-panel-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--coal);
 }
 
 .track-panel-head code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--red);
   background: var(--red-soft);
-  padding: 2px 7px;
+  padding: 3px 8px;
   border-radius: 5px;
 }
 
@@ -1553,12 +1559,12 @@ footer {
   background: var(--coal);
   color: var(--ivory);
   border-radius: 14px;
-  padding: 14px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .transfer-arrow {
@@ -1610,10 +1616,10 @@ footer {
   background: var(--coal);
   color: #FAF8F5;
   border-radius: 14px;
-  padding: 18px 20px;
+  padding: 22px 24px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12.5px;
-  line-height: 1.65;
+  font-size: 14.5px;
+  line-height: 1.7;
   overflow-x: auto;
   margin-bottom: 20px;
 }
@@ -1632,12 +1638,12 @@ footer {
 .readme-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .readme-table th,
 .readme-table td {
-  padding: 12px 16px;
+  padding: 14px 18px;
   text-align: left;
   border-bottom: 1px solid var(--border);
 }
@@ -1646,7 +1652,7 @@ footer {
   background: var(--ivory-card);
   font-weight: 600;
   color: var(--coal);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .readme-table tr:last-child td {

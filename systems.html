@@ -24,7 +24,7 @@
     </div>
   </nav>
 
-  <main class="container">
+  <main class="container-wide">
     <div class="readme-shell">
       <!-- Sticky README Table of Contents -->
       <aside class="readme-toc">
@@ -80,59 +80,59 @@
 
               <!-- Node 1: Ingest -->
               <rect x="14" y="40" width="150" height="86" rx="12" fill="#FAF8F5" stroke="#DFD8CA" stroke-width="1.5" />
-              <text x="28" y="64" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#B91C1C">01 · INGEST</text>
-              <text x="28" y="84" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1C1917">16 kHz PCM</text>
-              <text x="28" y="102" font-family="Inter, sans-serif" font-size="11" fill="#57534E">+ 1s YT Lookahead</text>
+              <text x="26" y="64" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#B91C1C">01 · INGEST</text>
+              <text x="26" y="85" font-family="Inter, sans-serif" font-size="14.5" font-weight="700" fill="#1C1917">16 kHz PCM</text>
+              <text x="26" y="105" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">+ 1s Lookahead</text>
 
               <!-- Arrow 1 -> 2 -->
               <line x1="164" y1="83" x2="204" y2="83" stroke="#1C1917" stroke-width="2" class="flow-pulse" marker-end="url(#arrowCoal)" />
 
               <!-- Node 2: Gateway -->
               <rect x="208" y="40" width="146" height="86" rx="12" fill="#FAF8F5" stroke="#DFD8CA" stroke-width="1.5" />
-              <text x="222" y="64" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#B91C1C">02 · GATEWAY</text>
-              <text x="222" y="84" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1C1917">WSS Pods</text>
-              <text x="222" y="102" font-family="Inter, sans-serif" font-size="11" fill="#57534E">Stateless Node.js</text>
+              <text x="220" y="64" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#B91C1C">02 · GATEWAY</text>
+              <text x="220" y="85" font-family="Inter, sans-serif" font-size="14.5" font-weight="700" fill="#1C1917">WSS Pods</text>
+              <text x="220" y="105" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">Stateless Node.js</text>
 
               <!-- Arrow 2 -> 3 -->
               <line x1="354" y1="83" x2="394" y2="83" stroke="#B91C1C" stroke-width="2.2" class="flow-pulse" marker-end="url(#arrowRed)" />
 
               <!-- Node 3: Gemini 3.8 Live -->
               <rect x="398" y="32" width="176" height="102" rx="14" fill="#1C1917" />
-              <text x="414" y="58" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#FCA5A5">03 · NATIVE MODEL</text>
-              <text x="414" y="80" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#FAF8F5">Gemini 3.8 Live</text>
-              <text x="414" y="99" font-family="Inter, sans-serif" font-size="11" fill="#D6D3D1">Audio → ASL Gloss</text>
-              <text x="414" y="115" font-family="Inter, sans-serif" font-size="11" fill="#D6D3D1">+ NMM (Brows/Tilt)</text>
+              <text x="412" y="57" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FCA5A5">03 · NATIVE MODEL</text>
+              <text x="412" y="80" font-family="Inter, sans-serif" font-size="15.5" font-weight="700" fill="#FAF8F5">Gemini 3.8 Live</text>
+              <text x="412" y="100" font-family="Inter, sans-serif" font-size="12.5" fill="#D6D3D1">Audio → ASL Gloss</text>
+              <text x="412" y="117" font-family="Inter, sans-serif" font-size="12.5" fill="#D6D3D1">+ NMM (Brows/Tilt)</text>
 
               <!-- Arrow 3 -> 4 -->
               <line x1="574" y1="83" x2="614" y2="83" stroke="#1C1917" stroke-width="2" class="flow-pulse" marker-end="url(#arrowCoal)" />
 
               <!-- Node 4: Cache -->
               <rect x="618" y="40" width="126" height="86" rx="12" fill="#FAF8F5" stroke="#DFD8CA" stroke-width="1.5" />
-              <text x="630" y="64" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#B91C1C">04 · CACHE</text>
-              <text x="630" y="84" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1C1917">Motion Pack</text>
-              <text x="630" y="102" font-family="Inter, sans-serif" font-size="11" fill="#57534E">RAM &lt; 0.05ms</text>
+              <text x="628" y="64" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#B91C1C">04 · CACHE</text>
+              <text x="628" y="85" font-family="Inter, sans-serif" font-size="14.5" font-weight="700" fill="#1C1917">Motion Pack</text>
+              <text x="628" y="105" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">RAM &lt; 0.05ms</text>
 
               <!-- Arrow 4 -> 5 -->
               <line x1="744" y1="83" x2="770" y2="83" stroke="#B91C1C" stroke-width="2.2" class="flow-pulse" marker-end="url(#arrowRed)" />
 
               <!-- Node 5: Rig -->
               <rect x="774" y="40" width="92" height="86" rx="12" fill="#B91C1C" />
-              <text x="786" y="64" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#FEE2E2">05 · RIG</text>
-              <text x="786" y="84" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#FAF8F5">60 fps</text>
-              <text x="786" y="102" font-family="Inter, sans-serif" font-size="11" fill="#FEE2E2">SLERP</text>
+              <text x="784" y="64" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FEE2E2">05 · RIG</text>
+              <text x="784" y="85" font-family="Inter, sans-serif" font-size="14.5" font-weight="700" fill="#FAF8F5">60 fps</text>
+              <text x="784" y="105" font-family="Inter, sans-serif" font-size="12.5" fill="#FEE2E2">SLERP</text>
 
               <!-- Lower Branch: Cache Tiers & Studio QA -->
               <path d="M 681 126 L 681 182" stroke="#78716C" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrowCoal)" />
               <rect x="556" y="186" width="310" height="86" rx="12" fill="#FAF8F5" stroke="#DFD8CA" stroke-width="1.5" />
-              <text x="572" y="210" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#57534E">CACHE MISS FALLBACK</text>
-              <text x="572" y="230" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1C1917">Tier 2: Redis Long-Tail (~4ms)</text>
-              <text x="572" y="250" font-family="Inter, sans-serif" font-size="12" fill="#57534E">Tier 3: Fingerspell Synth (21-pt)</text>
+              <text x="572" y="210" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#57534E">CACHE MISS FALLBACK</text>
+              <text x="572" y="232" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#1C1917">Tier 2: Redis Long-Tail (~4ms)</text>
+              <text x="572" y="253" font-family="Inter, sans-serif" font-size="13" fill="#57534E">Tier 3: Fingerspell Synth (21-pt)</text>
 
               <path d="M 486 134 L 486 182" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrowRed)" />
               <rect x="14" y="186" width="510" height="86" rx="12" fill="#FAF8F5" stroke="#DFD8CA" stroke-width="1.5" />
-              <text x="30" y="210" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#B91C1C">ISHARA STUDIO + DEAF QA LOOP</text>
-              <text x="30" y="230" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1C1917">Interactive Gloss Editor → Swap Signs / Fingerspell STEM Terms</text>
-              <text x="30" y="250" font-family="Inter, sans-serif" font-size="12" fill="#57534E">BullMQ + Headless WebGL + FFmpeg Worker → Single Composited MP4</text>
+              <text x="30" y="210" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#B91C1C">ISHARA STUDIO + DEAF QA LOOP</text>
+              <text x="30" y="232" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#1C1917">Interactive Gloss Editor → Swap Signs / Fingerspell STEM Terms</text>
+              <text x="30" y="253" font-family="Inter, sans-serif" font-size="13" fill="#57534E">BullMQ + Headless WebGL + FFmpeg Worker → Single Composited MP4</text>
             </svg>
             <div class="graph-caption">
               <span>Fig 1. Live streaming &amp; Studio export information flow</span>
@@ -221,32 +221,32 @@
             <svg viewBox="0 0 840 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Latency comparison bar chart">
               <!-- 500ms threshold line (x = 190 + (500/2000)*580 = 335) -->
               <line x1="335" y1="18" x2="335" y2="156" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5 4" />
-              <text x="342" y="28" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#B91C1C">500ms live threshold</text>
+              <text x="342" y="28" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#B91C1C">500ms live threshold</text>
 
               <!-- Row 1: Cascaded ASR -->
-              <text x="12" y="64" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#57534E">Cascaded ASR → MT</text>
-              <rect x="190" y="46" width="226" height="26" rx="5" fill="#D6D3D1" />
-              <text x="198" y="63" font-family="ui-monospace, monospace" font-size="10" fill="#1C1917">ASR ~780ms</text>
-              <rect x="418" y="46" width="122" height="26" rx="5" fill="#A8A29E" />
-              <text x="426" y="63" font-family="ui-monospace, monospace" font-size="10" fill="#1C1917">MT ~420ms</text>
-              <rect x="542" y="46" width="188" height="26" rx="5" fill="#78716C" />
-              <text x="550" y="63" font-family="ui-monospace, monospace" font-size="10" fill="#FAF8F5">Sign ~650ms</text>
-              <text x="738" y="63" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#57534E">1,850ms+</text>
+              <text x="12" y="65" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#57534E">Cascaded ASR → MT</text>
+              <rect x="190" y="45" width="226" height="28" rx="5" fill="#D6D3D1" />
+              <text x="198" y="64" font-family="ui-monospace, monospace" font-size="11.5" fill="#1C1917">ASR ~780ms</text>
+              <rect x="418" y="45" width="122" height="28" rx="5" fill="#A8A29E" />
+              <text x="426" y="64" font-family="ui-monospace, monospace" font-size="11.5" fill="#1C1917">MT ~420ms</text>
+              <rect x="542" y="45" width="188" height="28" rx="5" fill="#78716C" />
+              <text x="550" y="64" font-family="ui-monospace, monospace" font-size="11.5" fill="#FAF8F5">Sign ~650ms</text>
+              <text x="738" y="64" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#57534E">1,850ms+</text>
 
               <!-- Row 2: Ishara Native -->
-              <text x="12" y="122" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1C1917">Ishara Native Live</text>
-              <rect x="190" y="104" width="14" height="26" rx="4" fill="#57534E" />
-              <rect x="206" y="104" width="80" height="26" rx="4" fill="#B91C1C" />
-              <rect x="288" y="104" width="10" height="26" rx="4" fill="#1C1917" />
-              <text x="306" y="121" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#1C1917">~331ms p95 (Uplink 35ms + Gemini 280ms + Cache 0.05ms + Rig 16ms)</text>
+              <text x="12" y="123" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1C1917">Ishara Native Live</text>
+              <rect x="190" y="103" width="14" height="28" rx="4" fill="#57534E" />
+              <rect x="206" y="103" width="80" height="28" rx="4" fill="#B91C1C" />
+              <rect x="288" y="103" width="10" height="28" rx="4" fill="#1C1917" />
+              <text x="306" y="122" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1C1917">~331ms p95 (35ms + 280ms + 0.05ms + 16ms)</text>
 
               <!-- Axis -->
               <line x1="190" y1="156" x2="770" y2="156" stroke="#DFD8CA" stroke-width="1" />
-              <text x="190" y="174" font-family="ui-monospace, monospace" font-size="10" fill="#78716C">0ms</text>
-              <text x="325" y="174" font-family="ui-monospace, monospace" font-size="10" fill="#B91C1C">500ms</text>
-              <text x="470" y="174" font-family="ui-monospace, monospace" font-size="10" fill="#78716C">1,000ms</text>
-              <text x="615" y="174" font-family="ui-monospace, monospace" font-size="10" fill="#78716C">1,500ms</text>
-              <text x="748" y="174" font-family="ui-monospace, monospace" font-size="10" fill="#78716C">2,000ms</text>
+              <text x="190" y="176" font-family="ui-monospace, monospace" font-size="11.5" fill="#78716C">0ms</text>
+              <text x="322" y="176" font-family="ui-monospace, monospace" font-size="11.5" fill="#B91C1C">500ms</text>
+              <text x="466" y="176" font-family="ui-monospace, monospace" font-size="11.5" fill="#78716C">1,000ms</text>
+              <text x="612" y="176" font-family="ui-monospace, monospace" font-size="11.5" fill="#78716C">1,500ms</text>
+              <text x="744" y="176" font-family="ui-monospace, monospace" font-size="11.5" fill="#78716C">2,000ms</text>
             </svg>
           </div>
 
