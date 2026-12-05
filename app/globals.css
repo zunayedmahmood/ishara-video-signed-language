@@ -22,6 +22,9 @@ html {
 }
 
 body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background-color: var(--ivory);
   color: var(--coal);
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
@@ -1201,6 +1204,7 @@ footer {
 }
 
 .footer-editorial {
+  margin-top: auto;
   background: var(--coal);
   color: var(--ivory);
   border-top: 1px solid rgba(250, 248, 245, 0.1);
