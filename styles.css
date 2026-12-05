@@ -149,7 +149,7 @@ nav {
 .hero {
   width: 100%;
   background: var(--ivory-card);
-  padding: 56px 0 0;
+  padding: 56px 0 32px;
   overflow: hidden;
 }
 
@@ -211,10 +211,10 @@ nav {
   width: 100%;
   position: relative;
   z-index: 2;
+  margin-top: -32px;
   background: var(--ivory);
-  border-top: 1px solid var(--border);
   border-radius: 32px 32px 0 0;
-  box-shadow: 0 -10px 30px rgba(28, 25, 23, 0.05);
+  box-shadow: 0 -8px 24px rgba(28, 25, 23, 0.04);
 }
 
 .hero-asl-word.visible {
@@ -359,7 +359,9 @@ nav {
 }
 
 @media (max-width: 860px) {
-  .compare-grid { grid-template-columns: 1fr; }
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .compare-card {
@@ -422,6 +424,207 @@ nav {
   border-color: var(--red);
   color: var(--ivory);
   margin-left: auto;
+}
+
+/* High-Contrast Editorial Focal Components */
+.problem-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--coal);
+  color: var(--ivory);
+  border-radius: 16px;
+  padding: 32px 36px;
+  margin-bottom: 20px;
+}
+
+.problem-big {
+  font-size: clamp(42px, 5vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.problem-big span {
+  color: #EF4444;
+}
+
+.problem-copy {
+  max-width: 520px;
+}
+
+.problem-copy h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.problem-copy p {
+  font-size: 15px;
+  color: #D6D3D1;
+}
+
+.stat-tile {
+  background: var(--ivory-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+
+.stat-tile .stat-num {
+  font-size: 36px;
+  margin-bottom: 4px;
+}
+
+.stat-tile h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.stat-tile p {
+  font-size: 13px;
+  color: var(--grey);
+}
+
+/* Product Bento Grid */
+.bento {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 860px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bento-hero {
+  background: var(--coal);
+  color: var(--ivory);
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.bento-hero h3 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.bento-hero p {
+  font-size: 15px;
+  color: #D6D3D1;
+}
+
+.mock-url-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #292524;
+  border: 1px solid #44403C;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #E7E5E4;
+}
+
+.bento-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bento-card {
+  flex: 1;
+  background: var(--ivory-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--coal);
+}
+
+.bento-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.bento-card p {
+  font-size: 14px;
+  color: var(--grey);
+}
+
+/* Bold 4-Step Strip */
+.steps-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ivory-card);
+}
+
+@media (max-width: 860px) {
+  .steps-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .steps-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.step-cell {
+  padding: 24px 22px;
+  border-right: 1px solid var(--border);
+}
+
+.step-cell:last-child {
+  border-right: none;
+}
+
+.step-big-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--red);
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+
+.step-cell h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.step-cell p {
+  font-size: 13px;
+  color: var(--grey);
 }
 
 .stat-num {
